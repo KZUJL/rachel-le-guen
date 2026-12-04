@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-rose-soft: #F6E5E8;
+  --color-rose-muted: #E7D1D8;
+  --color-sage: #E5EDE2;
+  --color-sage-dark: #C8D9C6;
+  --color-cream: #FBF8F3;
+  --color-forest: #42654A;
+  --color-text-main: #353D36;
+
+  --font-display: "Playfair Display", serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-text-main);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Navigation principale */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  font-size: 0.875rem;
+  color: rgb(53 61 54 / 75%);
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.router-link-active {
+  color: var(--color-forest);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+  height: 1px;
+  background: var(--color-forest);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.router-link-active::after {
+  transform: scaleX(1);
+}
+.mobile-nav-link {
+  display: block;
+  padding: 15px 4px;
+  border-bottom: 1px solid rgb(53 61 54 / 8%);
+  color: rgb(53 61 54 / 85%);
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.router-link-active {
+  color: var(--color-forest);
+}
