@@ -161,7 +161,7 @@ const sessions = [
         </h1>
 
         <p class="mx-auto mt-7 max-w-2xl text-lg leading-8 text-text-main/70">
-          Rachel Le Guen intervient comme formatrice en constellations
+          J'interviens comme formatrice en constellations
           familiales systémiques à l'Institut Cassiopée et en
           Neuro Constellations d'Attachement.
         </p>
@@ -345,7 +345,7 @@ const sessions = [
           </h2>
 
           <p class="mt-4 leading-8 text-text-main/70">
-            Rachel Le Guen propose également des formations en
+            Je propose également des formations en
             Neuro Constellations d'Attachement.
           </p>
 
