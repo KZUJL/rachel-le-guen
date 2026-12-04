@@ -263,77 +263,75 @@ import {
       </div>
     </section>
 
-    <!-- ETHIQUE ET CADRE -->
-    <section class="bg-sage/50 px-6 py-24">
-      <div class="mx-auto max-w-7xl">
+<!-- ETHIQUE ET CADRE -->
+<section class="bg-sage/50 px-6 py-24">
+  <div class="mx-auto max-w-7xl">
 
-        <div class="mx-auto mb-14 max-w-3xl text-center">
-          <span class="text-xs uppercase tracking-[0.2em] text-forest">
-            Le cadre de l'accompagnement
-          </span>
+    <div class="mx-auto mb-14 max-w-3xl text-center">
+      <span class="text-xs uppercase tracking-[0.2em] text-forest">
+        Le cadre de l'accompagnement
+      </span>
 
-          <h2 class="mt-4 font-display text-4xl text-forest md:text-5xl">
-            Un espace où chacun avance à son rythme.
-          </h2>
+      <h2 class="mt-4 font-display text-4xl text-forest md:text-5xl">
+        Un espace où chacun avance à son rythme.
+      </h2>
 
-          <p class="mt-6 leading-relaxed text-text-main/65">
-            La qualité du cadre relationnel et le sentiment de sécurité
-            occupent une place importante dans les accompagnements
-            proposés.
-          </p>
-        </div>
+      <p class="mt-6 leading-relaxed text-text-main/65">
+        La qualité du cadre relationnel et le sentiment de sécurité
+        occupent une place importante dans les accompagnements
+        que je propose.
+      </p>
+    </div>
 
-        <div class="grid gap-6 md:grid-cols-3">
+    <div class="grid gap-6 md:grid-cols-3">
 
-          <article class="rounded-2xl bg-white p-8">
-            <ShieldCheck class="mb-6 text-forest" :size="30" :stroke-width="1.4" />
-            <h3 class="font-display text-2xl text-forest">
-              Un cadre sécurisant
-            </h3>
-            <p class="mt-4 text-sm leading-relaxed text-text-main/65">
-              L'accompagnement s'appuie sur l'expérience d'une relation
-              dans laquelle la personne peut observer et vivre ses
-              ressentis avec une sécurité suffisante.
-            </p>
-          </article>
+      <article class="rounded-2xl bg-white p-8">
+        <ShieldCheck class="mb-6 text-forest" :size="30" :stroke-width="1.4" />
+        <h3 class="font-display text-2xl text-forest">
+          Un cadre sécurisant
+        </h3>
+        <p class="mt-4 text-sm leading-relaxed text-text-main/65">
+          Je m'appuie sur l'expérience d'une relation dans laquelle
+          vous pouvez observer et vivre vos ressentis avec
+          une sécurité suffisante.
+        </p>
+      </article>
 
-          <article class="rounded-2xl bg-white p-8">
-            <Heart class="mb-6 text-forest" :size="30" :stroke-width="1.4" />
-            <h3 class="font-display text-2xl text-forest">
-              Le respect du ressenti
-            </h3>
-            <p class="mt-4 text-sm leading-relaxed text-text-main/65">
-              Rachel rappelle que chacun est le mieux placé pour
-              apprécier si la personne qui l'accompagne lui permet
-              de ressentir une sécurité suffisante.
-            </p>
-          </article>
+      <article class="rounded-2xl bg-white p-8">
+        <Heart class="mb-6 text-forest" :size="30" :stroke-width="1.4" />
+        <h3 class="font-display text-2xl text-forest">
+          Le respect du ressenti
+        </h3>
+        <p class="mt-4 text-sm leading-relaxed text-text-main/65">
+          Vous êtes la personne la mieux placée pour apprécier
+          si la relation avec la personne qui vous accompagne
+          vous permet de ressentir une sécurité suffisante.
+        </p>
+      </article>
 
-          <article class="rounded-2xl bg-white p-8">
-            <Sprout class="mb-6 text-forest" :size="30" :stroke-width="1.4" />
-            <h3 class="font-display text-2xl text-forest">
-              Un cheminement progressif
-            </h3>
-            <p class="mt-4 text-sm leading-relaxed text-text-main/65">
-              Dans le cadre des constellations systémiques en groupe,
-              Rachel propose de participer d'abord comme représentant
-              avant de poser sa propre constellation.
-            </p>
-          </article>
+      <article class="rounded-2xl bg-white p-8">
+        <Sprout class="mb-6 text-forest" :size="30" :stroke-width="1.4" />
+        <h3 class="font-display text-2xl text-forest">
+          Un cheminement progressif
+        </h3>
+        <p class="mt-4 text-sm leading-relaxed text-text-main/65">
+          Dans le cadre des constellations systémiques en groupe,
+          je vous propose de participer d'abord comme représentant
+          avant de poser votre propre constellation.
+        </p>
+      </article>
 
-        </div>
+    </div>
 
-        <div class="mx-auto mt-10 max-w-3xl text-center">
-          <p class="text-sm leading-relaxed text-text-main/60">
-            Ces éléments présentent les principes décrits sur le site
-            actuel. Les modalités précises du cadre déontologique
-            pourront être complétées avec Rachel si elle souhaite
-            publier une charte dédiée.
-          </p>
-        </div>
+    <div class="mx-auto mt-10 max-w-3xl text-center">
+      <p class="text-sm leading-relaxed text-text-main/60">
+        Le cadre et les modalités de mes accompagnements peuvent
+        être abordés ensemble afin de répondre à vos questions.
+      </p>
+    </div>
 
-      </div>
-    </section>
+  </div>
+</section>
 
     <!-- CTA -->
     
