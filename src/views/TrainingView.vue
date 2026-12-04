@@ -1,7 +1,6 @@
 
 <script setup lang="ts">
 import {
-  BookOpen,
   Users,
   Brain,
   CalendarDays,

@@ -4,14 +4,12 @@ import {
   UserRound,
   UsersRound,
   HeartHandshake,
-  Brain,
   Sprout,
   ArrowRight,
   MapPin,
   Video,
   Clock,
   ShieldCheck,
-  MessageCircle,
 } from 'lucide-vue-next'
 </script>
 

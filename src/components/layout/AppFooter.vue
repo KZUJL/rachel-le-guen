@@ -1,6 +1,6 @@
 
 <script setup lang="ts">
-import { Instagram, Facebook, Mail, Phone, ArrowUpRight } from 'lucide-vue-next'
+import { Instagram, Facebook, Mail, Phone } from 'lucide-vue-next'
 </script>
 
 <template>
