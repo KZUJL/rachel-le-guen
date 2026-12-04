@@ -248,8 +248,20 @@ import {
     </section>
 
     <!-- MODALITES -->
-    <section class="px-6 py-20 lg:px-10 lg:py-24">
-      <div class="mx-auto max-w-6xl">
+    <section class="relative isolate overflow-hidden bg-cream px-6 py-20 lg:px-10 lg:py-24">
+
+        <!-- Halos décoratifs -->
+        <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sage/70 blur-3xl"
+        ></div>
+
+        <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-rose-soft blur-3xl"
+        ></div>
+
+        <div class="relative z-10 mx-auto max-w-6xl">
 
         <div class="text-center">
           <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
@@ -341,8 +353,23 @@ import {
 
 
     <!-- TARIFS ET MODALITES -->
-    <section id="tarifs-modalites" class="px-6 py-20 lg:px-10 lg:py-24">
-    <div class="mx-auto max-w-7xl">
+    <section
+        id="tarifs-modalites"
+        class="relative isolate overflow-hidden bg-cream px-6 py-20 lg:px-10 lg:py-24"
+        >
+
+        <!-- Halos décoratifs -->
+        <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-rose-soft/80 blur-3xl"
+        ></div>
+
+        <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-sage/70 blur-3xl"
+        ></div>
+
+        <div class="relative z-10 mx-auto max-w-7xl">
 
         <div class="mx-auto max-w-3xl text-center">
         <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
@@ -471,8 +498,21 @@ import {
     </section>
 
     <!-- CONTACT -->
-    <section class="px-6 py-24 lg:px-10">
-      <div class="mx-auto max-w-4xl rounded-[2rem] bg-rose-soft px-8 py-14 text-center sm:px-14">
+    <section class="relative isolate overflow-hidden bg-cream px-6 py-24 lg:px-10">
+
+        <!-- Halos décoratifs -->
+        <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-sage/50 blur-3xl"
+        ></div>
+
+        <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-rose-soft/70 blur-3xl"
+        ></div>
+
+        <div class="relative z-10 mx-auto max-w-4xl rounded-[2rem] bg-rose-soft px-8 py-14 text-center sm:px-14">
+
         <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
             Faire le premier pas
         </span>

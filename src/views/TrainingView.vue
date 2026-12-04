@@ -142,11 +142,20 @@ const sessions = [
   <div class="bg-cream">
 
     <!-- HERO -->
-    <section class="relative overflow-hidden px-6 py-20 lg:py-28">
-      <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-sage/70 blur-3xl"></div>
-      <div class="absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-rose-soft blur-3xl"></div>
+    <section class="relative isolate overflow-hidden px-6 py-20 lg:py-28">
 
-      <div class="relative mx-auto max-w-4xl text-center">
+      <!-- Halos décoratifs -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-sage/70 blur-3xl"
+      ></div>
+
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-rose-soft blur-3xl"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-4xl text-center">
         <span class="inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-forest">
           <span class="h-px w-9 bg-forest"></span>
           Transmettre et partager
@@ -187,7 +196,7 @@ const sessions = [
     </section>
 
     <!-- PRESENTATION -->
-    <section class="bg-white/60 px-6 py-20 lg:px-10 lg:py-24">
+    <section class="bg-white px-6 py-20 lg:px-10 lg:py-24">
       <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
 
         <div>
@@ -201,7 +210,7 @@ const sessions = [
 
           <div class="mt-7 space-y-5 text-base leading-8 text-text-main/75">
             <p>
-              Les formations proposées au sein de l'Institut Cassiopée
+              Les formations que j'anime au sein de l'Institut Cassiopée
               abordent les constellations familiales systémiques,
               la psychogénéalogie et les dynamiques relationnelles.
             </p>
@@ -239,7 +248,7 @@ const sessions = [
               </p>
 
               <p class="mt-6 text-xs font-medium uppercase tracking-[0.18em] text-forest/60">
-                Rachel Le Guen · Institut Cassiopée
+                Institut Cassiopée
               </p>
             </div>
           </div>
@@ -249,9 +258,23 @@ const sessions = [
     </section>
 
     <!-- FORMATIONS -->
-    <section id="formations" class="px-6 py-20 lg:px-10 lg:py-24">
-        
-      <div class="mx-auto max-w-7xl">
+    <section
+      id="formations"
+      class="relative isolate overflow-hidden bg-cream px-6 py-20 lg:px-10 lg:py-24"
+    >
+
+      <!-- Halos décoratifs -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-rose-soft/80 blur-3xl"
+      ></div>
+
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-sage/70 blur-3xl"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-7xl">
 
         <div class="mx-auto max-w-3xl text-center">
           <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
@@ -263,8 +286,8 @@ const sessions = [
           </h2>
 
           <p class="mt-5 leading-8 text-text-main/65">
-            Découvrez les différents niveaux de formation animés
-            par Rachel Le Guen au sein de l'Institut Cassiopée.
+            Découvrez les différents niveaux de formation que j'anime
+            au sein de l'Institut Cassiopée.
           </p>
         </div>
 
@@ -366,7 +389,7 @@ const sessions = [
     </section>
 
     <!-- CALENDRIER -->
-    <section id="calendrier" class="bg-white/60 px-6 py-20 lg:px-10 lg:py-24">
+    <section id="calendrier" class="bg-white px-6 py-20 lg:px-10 lg:py-24">
       <div class="mx-auto max-w-6xl">
 
         <div class="mx-auto max-w-3xl text-center">
@@ -389,7 +412,7 @@ const sessions = [
           <article
             v-for="session in sessions"
             :key="session.month + session.title"
-            class="grid gap-5 rounded-[1.75rem] bg-white p-6 shadow-sm sm:grid-cols-[150px_1fr_auto] sm:items-center sm:p-8"
+            class="grid gap-5 rounded-[1.75rem] bg-cream p-6 sm:grid-cols-[150px_1fr_auto] sm:items-center sm:p-8"
           >
             <div :class="['rounded-2xl p-4 text-center', session.color]">
               <p class="text-xs font-medium uppercase tracking-[0.15em] text-forest/65">
@@ -441,10 +464,21 @@ const sessions = [
       </div>
     </section>
 
-    
     <!-- CONTACT -->
-    <section class="px-6 py-24 lg:px-10">
-      <div class="mx-auto max-w-4xl rounded-[2rem] bg-rose-soft px-8 py-14 text-center sm:px-14">
+    <section class="relative isolate overflow-hidden bg-cream px-6 py-24 lg:px-10">
+
+      <!-- Halos décoratifs -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-sage/50 blur-3xl"
+      ></div>
+
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-rose-soft/70 blur-3xl"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-4xl rounded-[2rem] bg-rose-soft px-8 py-14 text-center sm:px-14">
 
         <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
           Contact
@@ -456,8 +490,8 @@ const sessions = [
 
         <p class="mx-auto mt-5 max-w-2xl leading-8 text-text-main/70">
           Pour toute demande concernant les formations,
-              les Neuro Constellations d'Attachement ou les modalités
-              d'accompagnement, vous pouvez prendre contact avec Rachel.
+          les Neuro Constellations d'Attachement ou les modalités
+          d'accompagnement, vous pouvez me contacter.
         </p>
 
         <RouterLink
@@ -470,5 +504,6 @@ const sessions = [
 
       </div>
     </section>
+
   </div>
 </template>

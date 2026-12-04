@@ -1,3 +1,4 @@
+
 <script setup lang="ts">
 import {
   UserRound,
@@ -13,11 +14,20 @@ import {
   <div class="bg-cream">
 
     <!-- HERO -->
-    <section class="relative overflow-hidden px-6 py-24 lg:py-32">
-      <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-sage/70 blur-3xl"></div>
-      <div class="absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-rose-soft blur-3xl"></div>
+    <section class="relative isolate overflow-hidden px-6 py-24 lg:py-32">
 
-      <div class="relative mx-auto max-w-4xl text-center">
+      <!-- Halos décoratifs -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-sage/70 blur-3xl"
+      ></div>
+
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-rose-soft blur-3xl"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-4xl text-center">
         <span class="inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-forest">
           <span class="h-px w-9 bg-forest"></span>
           Au cœur de la relation
@@ -47,7 +57,7 @@ import {
     </section>
 
     <!-- PRESENTATION -->
-    <section class="bg-white/60 px-6 py-20 lg:px-10 lg:py-24">
+    <section class="bg-white px-6 py-20 lg:px-10 lg:py-24">
       <div class="mx-auto max-w-4xl text-center">
 
         <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
@@ -81,8 +91,20 @@ import {
     </section>
 
     <!-- FORMATS DE SUPERVISION -->
-    <section class="px-6 py-20 lg:px-10 lg:py-24">
-      <div class="mx-auto max-w-7xl">
+    <section class="relative isolate overflow-hidden bg-cream px-6 py-20 lg:px-10 lg:py-24">
+
+      <!-- Halos décoratifs -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-rose-soft/80 blur-3xl"
+      ></div>
+
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-sage/70 blur-3xl"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-7xl">
 
         <div class="mx-auto max-w-3xl text-center">
           <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
@@ -175,7 +197,7 @@ import {
     </section>
 
     <!-- TARIFS ET MODALITES -->
-    <section class="bg-white/60 px-6 py-20 lg:px-10 lg:py-24">
+    <section class="bg-white px-6 py-20 lg:px-10 lg:py-24">
       <div class="mx-auto max-w-6xl">
 
         <div class="text-center">
@@ -251,8 +273,20 @@ import {
     </section>
 
     <!-- CONTACT -->
-    <section class="px-6 py-24 lg:px-10">
-      <div class="mx-auto max-w-4xl rounded-[2rem] bg-rose-soft px-8 py-14 text-center sm:px-14">
+    <section class="relative isolate overflow-hidden bg-cream px-6 py-24 lg:px-10">
+
+      <!-- Halos décoratifs -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-sage/50 blur-3xl"
+      ></div>
+
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-rose-soft/70 blur-3xl"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-4xl rounded-[2rem] bg-rose-soft px-8 py-14 text-center sm:px-14">
 
         <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
           Contact

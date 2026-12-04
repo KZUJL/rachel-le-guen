@@ -17,11 +17,20 @@ import {
   <div class="min-h-screen bg-cream">
 
     <!-- HERO -->
-    <section class="relative overflow-hidden px-6 py-24 lg:py-32">
-      <div class="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-sage/60 blur-3xl"></div>
-      <div class="absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-rose-soft/60 blur-3xl"></div>
+    <section class="relative isolate overflow-hidden px-6 py-24 lg:py-32">
 
-      <div class="relative mx-auto max-w-7xl">
+      <!-- Halos décoratifs -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-sage/60 blur-3xl"
+      ></div>
+
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-rose-soft/60 blur-3xl"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-7xl">
         <div class="max-w-3xl">
           <span class="mb-6 inline-flex items-center gap-2 rounded-full bg-sage px-4 py-2 text-xs uppercase tracking-[0.18em] text-forest">
             <Heart :size="14" />
@@ -44,8 +53,20 @@ import {
     </section>
 
     <!-- PRESENTATION -->
-    <section class="px-6 pb-24">
-      <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <section class="relative isolate overflow-hidden bg-cream px-6 py-20 lg:px-10 lg:py-24">
+
+      <!-- Halos décoratifs -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-rose-soft/70 blur-3xl"
+      ></div>
+
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-sage/70 blur-3xl"
+      ></div>
+
+      <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
 
         <div class="relative">
           <!-- Remplacer par une photo validée de Rachel -->
@@ -97,6 +118,7 @@ import {
             </p>
           </div>
         </div>
+
       </div>
     </section>
 
@@ -122,6 +144,7 @@ import {
 
         <div class="grid gap-8 md:grid-cols-2">
 
+          <!-- ACCOMPAGNEMENT -->
           <article class="rounded-[2rem] bg-cream p-8 md:p-10">
             <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-sage text-forest">
               <HandHeart :size="26" :stroke-width="1.5" />
@@ -144,6 +167,7 @@ import {
             </p>
           </article>
 
+          <!-- FORMATION -->
           <article class="rounded-[2rem] bg-sage/50 p-8 md:p-10">
             <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-white text-forest">
               <GraduationCap :size="26" :stroke-width="1.5" />
@@ -167,12 +191,14 @@ import {
 
         </div>
 
+        <!-- APPROCHES -->
         <div class="mt-12">
           <h3 class="mb-7 text-center font-display text-2xl text-forest">
             Les approches sur lesquelles je m'appuie
           </h3>
 
           <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
             <div class="flex items-center gap-4 rounded-xl border border-text-main/10 p-5">
               <Brain class="shrink-0 text-forest" :size="22" />
               <span class="text-sm text-text-main/80">Intelligence Relationnelle</span>
@@ -202,15 +228,28 @@ import {
               <Heart class="shrink-0 text-forest" :size="22" />
               <span class="text-sm text-text-main/80">Art-thérapie dynamique</span>
             </div>
+
           </div>
         </div>
+
       </div>
     </section>
 
-    <!-- APPROCHE -->
-    <section class="px-6 py-24">
-      <div class="mx-auto max-w-7xl">
+    <!-- APPROCHE ET SECURITE INTERIEURE -->
+    <section class="relative isolate overflow-hidden bg-cream px-6 py-24">
 
+      <!-- Halos décoratifs -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-32 -top-20 h-80 w-80 rounded-full bg-sage/70 blur-3xl"
+      ></div>
+
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-24 -left-32 h-80 w-80 rounded-full bg-rose-soft/70 blur-3xl"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-7xl">
         <div class="grid items-center gap-12 lg:grid-cols-2">
 
           <div>
@@ -255,7 +294,7 @@ import {
             </blockquote>
 
             <p class="mt-6 text-center text-xs uppercase tracking-[0.15em] text-text-main/50">
-              Une idée centrale de l'approche présentée par Rachel
+              Une idée centrale de mon approche
             </p>
           </div>
 
@@ -263,101 +302,115 @@ import {
       </div>
     </section>
 
-<!-- ETHIQUE ET CADRE -->
-<section class="bg-sage/50 px-6 py-24">
-  <div class="mx-auto max-w-7xl">
+    <!-- ETHIQUE ET CADRE -->
+    <section class="bg-sage/50 px-6 py-24">
+      <div class="mx-auto max-w-7xl">
 
-    <div class="mx-auto mb-14 max-w-3xl text-center">
-      <span class="text-xs uppercase tracking-[0.2em] text-forest">
-        Le cadre de l'accompagnement
-      </span>
+        <div class="mx-auto mb-14 max-w-3xl text-center">
+          <span class="text-xs uppercase tracking-[0.2em] text-forest">
+            Le cadre de l'accompagnement
+          </span>
 
-      <h2 class="mt-4 font-display text-4xl text-forest md:text-5xl">
-        Un espace où chacun avance à son rythme.
-      </h2>
+          <h2 class="mt-4 font-display text-4xl text-forest md:text-5xl">
+            Un espace où chacun avance à son rythme.
+          </h2>
 
-      <p class="mt-6 leading-relaxed text-text-main/65">
-        La qualité du cadre relationnel et le sentiment de sécurité
-        occupent une place importante dans les accompagnements
-        que je propose.
-      </p>
-    </div>
+          <p class="mt-6 leading-relaxed text-text-main/65">
+            La qualité du cadre relationnel et le sentiment de sécurité
+            occupent une place importante dans les accompagnements
+            que je propose.
+          </p>
+        </div>
 
-    <div class="grid gap-6 md:grid-cols-3">
+        <div class="grid gap-6 md:grid-cols-3">
 
-      <article class="rounded-2xl bg-white p-8">
-        <ShieldCheck class="mb-6 text-forest" :size="30" :stroke-width="1.4" />
-        <h3 class="font-display text-2xl text-forest">
-          Un cadre sécurisant
-        </h3>
-        <p class="mt-4 text-sm leading-relaxed text-text-main/65">
-          Je m'appuie sur l'expérience d'une relation dans laquelle
-          vous pouvez observer et vivre vos ressentis avec
-          une sécurité suffisante.
-        </p>
-      </article>
+          <article class="rounded-2xl bg-white p-8">
+            <ShieldCheck class="mb-6 text-forest" :size="30" :stroke-width="1.4" />
+            <h3 class="font-display text-2xl text-forest">
+              Un cadre sécurisant
+            </h3>
+            <p class="mt-4 text-sm leading-relaxed text-text-main/65">
+              Je m'appuie sur l'expérience d'une relation dans laquelle
+              vous pouvez observer et vivre vos ressentis avec
+              une sécurité suffisante.
+            </p>
+          </article>
 
-      <article class="rounded-2xl bg-white p-8">
-        <Heart class="mb-6 text-forest" :size="30" :stroke-width="1.4" />
-        <h3 class="font-display text-2xl text-forest">
-          Le respect du ressenti
-        </h3>
-        <p class="mt-4 text-sm leading-relaxed text-text-main/65">
-          Vous êtes la personne la mieux placée pour apprécier
-          si la relation avec la personne qui vous accompagne
-          vous permet de ressentir une sécurité suffisante.
-        </p>
-      </article>
+          <article class="rounded-2xl bg-white p-8">
+            <Heart class="mb-6 text-forest" :size="30" :stroke-width="1.4" />
+            <h3 class="font-display text-2xl text-forest">
+              Le respect du ressenti
+            </h3>
+            <p class="mt-4 text-sm leading-relaxed text-text-main/65">
+              Vous êtes la personne la mieux placée pour apprécier
+              si la relation avec la personne qui vous accompagne
+              vous permet de ressentir une sécurité suffisante.
+            </p>
+          </article>
 
-      <article class="rounded-2xl bg-white p-8">
-        <Sprout class="mb-6 text-forest" :size="30" :stroke-width="1.4" />
-        <h3 class="font-display text-2xl text-forest">
-          Un cheminement progressif
-        </h3>
-        <p class="mt-4 text-sm leading-relaxed text-text-main/65">
-          Dans le cadre des constellations systémiques en groupe,
-          je vous propose de participer d'abord comme représentant
-          avant de poser votre propre constellation.
-        </p>
-      </article>
+          <article class="rounded-2xl bg-white p-8">
+            <Sprout class="mb-6 text-forest" :size="30" :stroke-width="1.4" />
+            <h3 class="font-display text-2xl text-forest">
+              Un cheminement progressif
+            </h3>
+            <p class="mt-4 text-sm leading-relaxed text-text-main/65">
+              Dans le cadre des constellations systémiques en groupe,
+              je vous propose de participer d'abord comme représentant
+              avant de poser votre propre constellation.
+            </p>
+          </article>
 
-    </div>
+        </div>
 
-    <div class="mx-auto mt-10 max-w-3xl text-center">
-      <p class="text-sm leading-relaxed text-text-main/60">
-        Le cadre et les modalités de mes accompagnements peuvent
-        être abordés ensemble afin de répondre à vos questions.
-      </p>
-    </div>
+        <div class="mx-auto mt-10 max-w-3xl text-center">
+          <p class="text-sm leading-relaxed text-text-main/60">
+            Le cadre et les modalités de mes accompagnements peuvent
+            être abordés ensemble afin de répondre à vos questions.
+          </p>
+        </div>
 
-  </div>
-</section>
+      </div>
+    </section>
 
     <!-- CTA -->
-    
-    <section class="px-6 py-24 lg:px-10">
-      <div class="mx-auto max-w-4xl rounded-[2rem] bg-rose-soft px-8 py-14 text-center sm:px-14">
+    <section class="relative isolate overflow-hidden bg-cream px-6 py-24 lg:px-10">
+
+      <!-- Halos décoratifs -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-sage/50 blur-3xl"
+      ></div>
+
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-rose-soft/70 blur-3xl"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-4xl rounded-[2rem] bg-rose-soft px-8 py-14 text-center sm:px-14">
+
         <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
-            Poursuivre la rencontre
+          Poursuivre la rencontre
         </span>
 
         <h2 class="mt-5 font-display text-3xl leading-tight text-forest sm:text-4xl">
-            Et si nous prenions le temps d'échanger ?
+          Et si nous prenions le temps d'échanger ?
         </h2>
 
         <p class="mx-auto mt-5 max-w-2xl leading-8 text-text-main/70">
-           Pour toute question ou pour évoquer votre situation,
+          Pour toute question ou pour évoquer votre situation,
           je vous invite à prendre contact.
         </p>
 
         <RouterLink
           to="/contact"
-          class="mt-8 inline-flex items-center gap-3 rounded-full bg-forest px-8 py-2 text-sm font-medium text-white transition hover:-translate-y-1 hover:bg-forest/90"
+          class="mt-8 inline-flex items-center gap-3 rounded-full bg-forest px-8 py-3 text-sm font-medium text-white transition hover:-translate-y-1 hover:bg-forest/90"
         >
           Me contacter
           <ArrowRight :size="17" />
         </RouterLink>
+
       </div>
     </section>
+
   </div>
 </template>
