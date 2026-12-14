@@ -1,12 +1,9 @@
 
 <script setup lang="ts">
 import {
-  UserRound,
-  UsersRound,
-  MapPin,
-  Video,
+  ShieldCheck,
+  HeartHandshake,
   ArrowRight,
-  Euro,
 } from 'lucide-vue-next'
 </script>
 
@@ -16,7 +13,6 @@ import {
     <!-- HERO -->
     <section class="relative isolate overflow-hidden px-6 py-24 lg:py-32">
 
-      <!-- Halos décoratifs -->
       <div
         aria-hidden="true"
         class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-sage/70 blur-3xl"
@@ -28,22 +24,22 @@ import {
       ></div>
 
       <div class="relative z-10 mx-auto max-w-4xl text-center">
+
         <span class="inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-forest">
           <span class="h-px w-9 bg-forest"></span>
-          Au cœur de la relation
+          Prendre soin du lien
           <span class="h-px w-9 bg-forest"></span>
         </span>
 
         <h1 class="mt-7 font-display text-5xl leading-tight text-forest sm:text-6xl lg:text-7xl">
-          Supervision
+          La supervision
           <span class="block italic text-[#B47E8D]">
             professionnelle.
           </span>
         </h1>
 
         <p class="mx-auto mt-7 max-w-2xl text-lg leading-8 text-text-main/70">
-          Je vous propose des supervisions professionnelles
-          en ligne et en présentiel.
+          S’offrir un espace de supervision.
         </p>
 
         <RouterLink
@@ -53,47 +49,43 @@ import {
           Prendre contact
           <ArrowRight :size="17" />
         </RouterLink>
+
       </div>
     </section>
 
-    <!-- PRESENTATION -->
+    <!-- INTRODUCTION -->
     <section class="bg-white px-6 py-20 lg:px-10 lg:py-24">
       <div class="mx-auto max-w-4xl text-center">
 
         <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
-          Un espace de réflexion
+          Un levier éthique et un espace de soutien nécessaire
         </span>
 
         <h2 class="mt-4 font-display text-4xl text-forest sm:text-5xl">
-          La supervision professionnelle
+          Pourquoi s'offrir un espace de supervision ?
         </h2>
 
-        <div class="mx-auto mt-8 max-w-3xl space-y-5 text-base leading-8 text-text-main/70">
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            Integer posuere erat a ante venenatis dapibus posuere velit aliquet.
-            Cras mattis consectetur purus sit amet fermentum.
+        <div class="mx-auto mt-8 max-w-3xl">
+          <p class="text-base leading-8 text-text-main/70">
+            Être dans une fonction d'accompagnant, de thérapeute ou d’encadrant
+            implique une responsabilité humaine constante qui peut être éprouvante.
+            Celui qui soutient, décide ou guide se retrouve très souvent seul face
+            à la complexité de ses pratiques.
           </p>
 
-          <p>
-            Maecenas faucibus mollis interdum. Donec sed odio dui.
-            Aenean lacinia bibendum nulla sed consectetur.
-            Vestibulum id ligula porta felis euismod semper.
-          </p>
-
-          <p>
-            Curabitur blandit tempus porttitor. Nullam quis risus eget urna
-            mollis ornare vel eu leo. Sed posuere consectetur est at lobortis.
+          <p class="mt-5 text-base leading-8 text-text-main/70">
+            Dans ce contexte, le recours à la supervision n'est ni un luxe
+            ni un aveu de faiblesse : c'est une double nécessité, à la fois
+            éthique et vitale.
           </p>
         </div>
 
       </div>
     </section>
 
-    <!-- FORMATS DE SUPERVISION -->
+    <!-- LES DEUX DIMENSIONS -->
     <section class="relative isolate overflow-hidden bg-cream px-6 py-20 lg:px-10 lg:py-24">
 
-      <!-- Halos décoratifs -->
       <div
         aria-hidden="true"
         class="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-rose-soft/80 blur-3xl"
@@ -108,21 +100,22 @@ import {
 
         <div class="mx-auto max-w-3xl text-center">
           <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
-            Les accompagnements
+            Deux nécessités fondamentales
           </span>
 
           <h2 class="mt-4 font-display text-4xl text-forest sm:text-5xl">
-            Les formats de supervision
+            Prendre soin de sa pratique et de soi
           </h2>
         </div>
 
         <div class="mt-12 grid gap-7 md:grid-cols-2">
 
-          <!-- SUPERVISION INDIVIDUELLE -->
+          <!-- EXIGENCE ETHIQUE -->
           <article class="rounded-[2rem] bg-rose-soft p-8 sm:p-10">
+
             <div class="flex items-center justify-between">
               <div class="flex h-16 w-16 items-center justify-center rounded-full bg-white/70 text-forest">
-                <UserRound :size="29" />
+                <ShieldCheck :size="29" />
               </div>
 
               <span class="font-display text-5xl italic text-forest/25">
@@ -131,35 +124,46 @@ import {
             </div>
 
             <h3 class="mt-7 font-display text-3xl text-forest">
-              Supervision individuelle
+              Une exigence éthique : l'œil extérieur qui éclaire nos angles morts
             </h3>
 
-            <p class="mt-5 leading-8 text-text-main/70">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-              Integer posuere erat a ante venenatis dapibus posuere velit aliquet.
-            </p>
+            <div class="mt-5 space-y-4 leading-8 text-text-main/70">
+              <p>
+                Lorsqu'on est plongé dans l'action ou dans une relation d'aide,
+                l'implication émotionnelle et la routine professionnelle finissent
+                inévitablement par créer des biais.
+              </p>
 
-            <p class="mt-4 leading-8 text-text-main/70">
-              Maecenas faucibus mollis interdum. Donec sed odio dui.
-              Aenean lacinia bibendum nulla sed consectetur.
-            </p>
+              <p>
+                Même avec la meilleure volonté du monde, tout professionnel
+                possède ses propres « angles morts » : des réactions automatiques,
+                des projections personnelles ou des schémas relationnels qu'il
+                ne perçoit plus.
+              </p>
 
-            <div class="mt-8 flex items-center justify-between border-t border-forest/15 pt-6">
-              <span class="text-sm text-text-main/65">
-                Tarif
-              </span>
+              <p>
+                La supervision offre cet œil extérieur, neutre et bienveillant,
+                indispensable pour prendre de la hauteur. Elle permet d'interroger
+                sa posture, de questionner ses décisions et d'éviter les dérives
+                inconscientes.
+              </p>
 
-              <span class="font-display text-3xl text-forest">
-                <Euro :size="25" />
-              </span>
+              <p>
+                Sur le plan déontologique, c'est un garde-fou essentiel :
+                se faire accompagner, c'est garantir aux personnes que l'on
+                accompagne ou que l'on dirige un cadre juste, sécurisé et
+                respectueux de leur intégrité.
+              </p>
             </div>
+
           </article>
 
-          <!-- SUPERVISION DE GROUPE -->
+          <!-- SANTE PERSONNELLE -->
           <article class="rounded-[2rem] bg-sage p-8 sm:p-10">
+
             <div class="flex items-center justify-between">
               <div class="flex h-16 w-16 items-center justify-center rounded-full bg-white/70 text-forest">
-                <UsersRound :size="29" />
+                <HeartHandshake :size="29" />
               </div>
 
               <span class="font-display text-5xl italic text-forest/25">
@@ -168,105 +172,74 @@ import {
             </div>
 
             <h3 class="mt-7 font-display text-3xl text-forest">
-              Supervision de groupe
+              Une nécessité de santé personnelle : rompre la solitude du rôle
             </h3>
 
-            <p class="mt-5 leading-8 text-text-main/70">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-              Integer posuere erat a ante venenatis dapibus posuere velit aliquet.
-            </p>
+            <div class="mt-5 space-y-4 leading-8 text-text-main/70">
+              <p>
+                Au-delà de la rigueur professionnelle, la supervision est avant
+                tout un espace de préservation de soi.
+              </p>
 
-            <p class="mt-4 leading-8 text-text-main/70">
-              Curabitur blandit tempus porttitor. Nullam quis risus eget urna
-              mollis ornare vel eu leo.
-            </p>
+              <p>
+                Qu'il s'agisse de porter le secret professionnel, d'absorber
+                la souffrance d'autrui ou d'assumer le poids des décisions
+                stratégiques, l'isolement du praticien ou du chef est une réalité
+                pesante.
+              </p>
 
-            <div class="mt-8 flex items-center justify-between border-t border-forest/15 pt-6">
-              <span class="text-sm text-text-main/65">
-                Tarif
-              </span>
+              <p>
+                Cette solitude, lorsqu'elle n'est pas exprimée, devient un facteur
+                majeur d'épuisement professionnel et de perte de sens.
+              </p>
 
-              <span class="font-display text-3xl text-forest">
-                <Euro :size="25" />
-              </span>
+              <p>
+                La supervision constitue un sas de décompression sécurisé.
+                C'est un lieu privilégié où le professionnel a enfin le droit
+                de déposer sa charge mentale, d'exprimer ses doutes, ses
+                vulnérabilités et ses limites sans crainte d'être jugé.
+              </p>
+
+              <p>
+                Cet espace d'écoute active et de validation permet de légitimer
+                ce qui est vécu, de restaurer son énergie psychique et de
+                retrouver de la clarté.
+              </p>
             </div>
+
           </article>
 
         </div>
       </div>
     </section>
 
-    <!-- TARIFS ET MODALITES -->
+    <!-- EN QUELQUES MOTS -->
     <section class="bg-white px-6 py-20 lg:px-10 lg:py-24">
-      <div class="mx-auto max-w-6xl">
+      <div class="mx-auto max-w-4xl text-center">
 
-        <div class="text-center">
-          <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
-            Informations pratiques
-          </span>
+        <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
+          En quelques mots
+        </span>
 
-          <h2 class="mt-4 font-display text-4xl text-forest sm:text-5xl">
-            Tarifs et modalités
-          </h2>
-        </div>
+        <h2 class="mt-4 font-display text-4xl text-forest sm:text-5xl">
+          Prendre soin de soi pour prendre soin de l'autre
+        </h2>
 
-        <div class="mt-12 grid gap-7 md:grid-cols-2">
+        <div class="mx-auto mt-8 max-w-3xl rounded-[2rem] bg-cream p-8 sm:p-12">
 
-          <!-- PRESENTIEL -->
-          <article class="rounded-[2rem] bg-sage p-8 sm:p-10">
-            <div class="flex h-14 w-14 items-center justify-center rounded-full bg-white/70 text-forest">
-              <MapPin :size="27" />
-            </div>
+          <p class="text-lg leading-9 text-text-main/75">
+            Quand son activité professionnelle est de prendre soin d’un autre
+            ou de porter la responsabilité d'un collectif, prendre soin de soi
+            est une condition sine qua non de la pérennité de son engagement.
+          </p>
 
-            <h3 class="mt-6 font-display text-2xl text-forest">
-              En présentiel
-            </h3>
+          <p class="mt-5 text-lg leading-9 text-text-main/75">
+            La supervision permet de conjuguer une vigilance éthique,
+            une hygiène psychique et de sortir des effets délétères de la
+            « solitude du rôle » pour vivre une pratique réflexive,
+            plus vivante et durable.
+          </p>
 
-            <p class="mt-4 text-sm leading-7 text-text-main/70">
-              Les supervisions professionnelles sont proposées
-              en présentiel.
-            </p>
-          </article>
-
-          <!-- EN LIGNE -->
-          <article class="rounded-[2rem] bg-rose-soft p-8 sm:p-10">
-            <div class="flex h-14 w-14 items-center justify-center rounded-full bg-white/70 text-forest">
-              <Video :size="27" />
-            </div>
-
-            <h3 class="mt-6 font-display text-2xl text-forest">
-              En ligne
-            </h3>
-
-            <p class="mt-4 text-sm leading-7 text-text-main/70">
-              Les supervisions professionnelles sont également
-              proposées à distance.
-            </p>
-          </article>
-
-        </div>
-
-        <!-- TARIFS -->
-        <div class="mt-8 rounded-[2rem] border border-text-main/10 bg-white p-8 sm:p-10">
-          <div class="flex flex-col items-center justify-between gap-5 sm:flex-row">
-            <div>
-              <h3 class="font-display text-2xl text-forest">
-                Tarifs des supervisions
-              </h3>
-
-              <p class="mt-2 text-sm text-text-main/60">
-                Renseignements tarifaires sur demande.
-              </p>
-            </div>
-
-            <RouterLink
-              to="/contact"
-              class="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm text-white transition hover:bg-forest/85"
-            >
-              Demander les tarifs
-              <ArrowRight :size="16" />
-            </RouterLink>
-          </div>
         </div>
 
       </div>
@@ -275,7 +248,6 @@ import {
     <!-- CONTACT -->
     <section class="relative isolate overflow-hidden bg-cream px-6 py-24 lg:px-10">
 
-      <!-- Halos décoratifs -->
       <div
         aria-hidden="true"
         class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-sage/50 blur-3xl"
@@ -293,12 +265,12 @@ import {
         </span>
 
         <h2 class="mt-5 font-display text-3xl leading-tight text-forest sm:text-4xl">
-          Prendre contact pour une supervision.
+          Échanger autour de la supervision.
         </h2>
 
         <p class="mx-auto mt-5 max-w-2xl leading-8 text-text-main/70">
           Pour toute demande de renseignements concernant
-          les supervisions professionnelles, vous pouvez
+          la supervision professionnelle, vous pouvez
           utiliser le formulaire de contact.
         </p>
 

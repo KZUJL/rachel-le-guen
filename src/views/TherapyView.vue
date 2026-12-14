@@ -160,87 +160,75 @@ import {
 
           <!-- GROUPE -->
           <article id="groupe" class="scroll-mt-24 overflow-hidden rounded-[2rem] bg-sage">
-            <div class="p-8 sm:p-10">
-              <div class="flex items-center justify-between">
-                <div class="flex h-16 w-16 items-center justify-center rounded-full bg-white/70 text-forest">
-                  <UsersRound :size="30" />
-                </div>
+     
+<div class="p-8 sm:p-10">
+  <div class="flex items-center justify-between">
+    <div class="flex h-16 w-16 items-center justify-center rounded-full bg-white/70 text-forest">
+      <UsersRound :size="30" />
+    </div>
 
-                <span class="font-display text-5xl italic text-forest/25">02</span>
-              </div>
+    <span class="font-display text-5xl italic text-forest/25">02</span>
+  </div>
 
-              <span class="mt-9 block text-xs font-medium uppercase tracking-[0.18em] text-forest/65">
-                La force du collectif
-              </span>
+  <span class="mt-9 block text-xs font-medium uppercase tracking-[0.18em] text-forest/65">
+    La force du collectif
+  </span>
 
-              <h3 class="mt-3 font-display text-3xl text-forest sm:text-4xl">
-                L'accompagnement en groupe
-              </h3>
+  <h3 class="mt-3 font-display text-3xl text-forest sm:text-4xl">
+    La thérapie de groupe
+  </h3>
 
-              <p class="mt-5 leading-8 text-text-main/75">
-                Le groupe devient un espace d'exploration et d'expérience
-                relationnelle. Les ressentis et les interactions entre
-                participants permettent de porter un regard différent
-                sur les dynamiques familiales et relationnelles.
-              </p>
+  <p class="mt-5 leading-8 text-text-main/75">
+    Rejoindre un groupe thérapeutique, ce n’est pas simplement
+    « raconter ses problèmes devant des inconnus ». C’est faire
+    une expérience relationnelle dans un espace sécurisé,
+    bienveillant et encadré par un professionnel, où le collectif
+    devient le moteur d’un changement interne.
+  </p>
 
-              <p class="mt-4 leading-8 text-text-main/75">
-                Les ateliers systémiques et les constellations familiales
-                permettent notamment de rendre visibles certaines
-                intrications et loyautés relationnelles.
-              </p>
+  <div class="mt-8 border-t border-forest/15 pt-7">
+    <p class="text-sm font-semibold text-forest">
+      Les bénéfices du travail en groupe :
+    </p>
 
-              <div class="mt-8 border-t border-forest/15 pt-7">
-                <p class="text-sm font-semibold text-forest">
-                  Deux façons de participer :
-                </p>
+    <ul class="mt-4 space-y-3 text-sm leading-6 text-text-main/75">
+      <li class="flex gap-3">
+        <span class="text-forest">•</span>
+        Se sentir moins seul
+      </li>
+      <li class="flex gap-3">
+        <span class="text-forest">•</span>
+        Mieux se comprendre grâce aux interactions
+      </li>
+      <li class="flex gap-3">
+        <span class="text-forest">•</span>
+        Expérimenter de nouvelles façons d'être en lien
+      </li>
+      <li class="flex gap-3">
+        <span class="text-forest">•</span>
+        Apprendre les uns avec les autres
+      </li>
+      <li class="flex gap-3">
+        <span class="text-forest">•</span>
+        Faire l'expérience du donner et du recevoir
+      </li>
+    </ul>
+  </div>
 
-                <div class="mt-5 space-y-5">
-                  <div class="flex gap-4">
-                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/70 text-forest">
-                      <Sprout :size="20" />
-                    </div>
-                    <div>
-                      <h4 class="font-semibold text-forest">
-                        En tant que constellant
-                      </h4>
-                      <p class="mt-1 text-sm leading-7 text-text-main/70">
-                        Vous venez explorer une problématique personnelle
-                        et la mettre en scène dans l'espace du groupe.
-                      </p>
-                    </div>
-                  </div>
+  <div class="mt-8 flex items-center gap-3 text-sm text-forest/80">
+    <CalendarDays :size="18" />
+    <span>Un accompagnement régulier sur 12 mois</span>
+  </div>
 
-                  <div class="flex gap-4">
-                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/70 text-forest">
-                      <HeartHandshake :size="20" />
-                    </div>
-                    <div>
-                      <h4 class="font-semibold text-forest">
-                        En tant que représentant
-                      </h4>
-                      <p class="mt-1 text-sm leading-7 text-text-main/70">
-                        Vous participez à la constellation d'une autre
-                        personne et prenez part à l'expérience collective.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+  <RouterLink
+    to="/therapie-groupe"
+    class="mt-9 inline-flex items-center gap-3 rounded-full bg-forest px-7 py-4 text-sm font-medium text-white transition hover:-translate-y-1"
+  >
+    Découvrir la thérapie individuelle de groupe
+    <ArrowRight :size="17" />
+  </RouterLink>
+</div>
 
-              <div class="mt-8 flex items-center gap-3 text-sm text-forest/80">
-                <Clock :size="18" />
-                <span>Demi-journée, journée ou week-end</span>
-              </div>
-
-              <RouterLink
-                to="/a-propos"
-                class="mt-9 inline-flex items-center gap-3 rounded-full bg-forest px-7 py-4 text-sm font-medium text-white transition hover:-translate-y-1"
-              >
-                Découvrir les prochaines rencontres
-                <ArrowRight :size="17" />
-              </RouterLink>
-            </div>
           </article>
 
         </div>
@@ -471,10 +459,10 @@ import {
 
             <p class="mt-3 text-sm leading-7 text-text-main/70">
             Les dates des accompagnements à distance sont accessibles
-            depuis l'agenda en ligne Médoucine.
+            depuis l'agenda en ligne.
             </p>
 
-            <a
+            <!-- <a
             href="https://www.medoucine.com/"
             target="_blank"
             rel="noopener noreferrer"
@@ -482,7 +470,7 @@ import {
             >
             Accéder à Médoucine
             <ArrowRight :size="16" />
-            </a>
+            </a> -->
         </div>
 
         </div>

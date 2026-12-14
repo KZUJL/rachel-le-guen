@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import {
   Users,
@@ -6,8 +5,6 @@ import {
   CalendarDays,
   ArrowRight,
   GraduationCap,
-  MapPin,
-  Clock,
   ExternalLink,
 } from 'lucide-vue-next'
 
@@ -62,80 +59,6 @@ const trainingPrograms = [
   },
 ]
 
-const sessions = [
-  {
-    month: 'Mars 2027',
-    date: '4 – 6 mars',
-    title: 'Perfectionnement en constellations familiales',
-    location: 'Institut Cassiopée – Chatou',
-    type: '3 jours',
-    url: trainingPrograms[1].url,
-    color: 'bg-sage',
-  },
-  {
-    month: 'Avril 2027',
-    date: '22 – 25 avril',
-    title: 'Constellations familiales en groupe – CF1',
-    location: 'Institut Cassiopée – Chatou',
-    type: '4 jours',
-    url: trainingPrograms[0].url,
-    color: 'bg-rose-soft',
-  },
-  {
-    month: 'Mai 2027',
-    date: '1 – 2 mai',
-    title: 'Constellations familiales en individuel',
-    location: 'Institut Cassiopée – Chatou',
-    type: '2 jours',
-    url: trainingPrograms[2].url,
-    color: 'bg-[#F1EDE3]',
-  },
-  {
-    month: 'Juin 2027',
-    date: '25 – 27 juin',
-    title: 'Constellations familiales en groupe – CF2',
-    location: 'Institut Cassiopée – Chatou',
-    type: '3 jours',
-    url: trainingPrograms[0].url,
-    color: 'bg-rose-soft',
-  },
-  {
-    month: 'Septembre 2027',
-    date: '17 – 19 septembre',
-    title: 'Perfectionnement en constellations familiales',
-    location: 'Institut Cassiopée – Chatou',
-    type: '3 jours',
-    url: trainingPrograms[1].url,
-    color: 'bg-sage',
-  },
-  {
-    month: 'Octobre 2027',
-    date: '30 – 31 octobre',
-    title: 'Constellations familiales en individuel',
-    location: 'Institut Cassiopée – Chatou',
-    type: '2 jours',
-    url: trainingPrograms[2].url,
-    color: 'bg-[#F1EDE3]',
-  },
-  {
-    month: 'Novembre 2027',
-    date: '11 – 14 novembre',
-    title: 'Constellations familiales en groupe – CF1',
-    location: 'Institut Cassiopée – Chatou',
-    type: '4 jours',
-    url: trainingPrograms[0].url,
-    color: 'bg-rose-soft',
-  },
-  {
-    month: 'Décembre 2027',
-    date: '17 – 19 décembre',
-    title: 'Constellations familiales en groupe – CF2',
-    location: 'Institut Cassiopée – Chatou',
-    type: '3 jours',
-    url: trainingPrograms[0].url,
-    color: 'bg-sage',
-  },
-]
 </script>
 
 <template>
@@ -364,7 +287,7 @@ const sessions = [
           </span>
 
           <h2 class="mt-4 font-display text-3xl text-forest sm:text-4xl">
-            Neuro Constellations d'Attachement
+            Constellations systémiques
           </h2>
 
           <p class="mt-4 leading-8 text-text-main/70">
@@ -391,76 +314,43 @@ const sessions = [
     <!-- CALENDRIER -->
     <section id="calendrier" class="bg-white px-6 py-20 lg:px-10 lg:py-24">
       <div class="mx-auto max-w-6xl">
-
         <div class="mx-auto max-w-3xl text-center">
           <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
             Agenda des formations
           </span>
 
           <h2 class="mt-4 font-display text-4xl text-forest sm:text-5xl">
-            Calendrier 2027
+            Prochaines dates
           </h2>
 
           <p class="mt-5 leading-8 text-text-main/65">
-            Retrouvez les prochaines dates des formations organisées
-            à l'Institut Cassiopée.
+            Les prochaines dates de formation seront communiquées prochainement.
           </p>
         </div>
 
-        <div class="mt-14 space-y-5">
+        <div class="mx-auto mt-14 max-w-3xl rounded-[1.75rem] bg-cream px-8 py-12 text-center sm:px-12">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sage text-forest">
+            <CalendarDays :size="28" />
+          </div>
 
-          <article
-            v-for="session in sessions"
-            :key="session.month + session.title"
-            class="grid gap-5 rounded-[1.75rem] bg-cream p-6 sm:grid-cols-[150px_1fr_auto] sm:items-center sm:p-8"
+          <h3 class="mt-6 font-display text-2xl text-forest sm:text-3xl">
+            Aucune formation planifiée pour le moment
+          </h3>
+
+          <p class="mx-auto mt-4 max-w-xl leading-8 text-text-main/65">
+            Le calendrier sera mis à jour dès que de nouvelles dates seront programmées.
+            Pour toute question ou pour obtenir des renseignements sur les formations,
+            vous pouvez me contacter.
+          </p>
+
+          <RouterLink
+            to="/contact"
+            class="mt-7 inline-flex items-center gap-3 rounded-full bg-forest px-7 py-3 text-sm font-medium text-white transition hover:-translate-y-1 hover:bg-forest/90"
           >
-            <div :class="['rounded-2xl p-4 text-center', session.color]">
-              <p class="text-xs font-medium uppercase tracking-[0.15em] text-forest/65">
-                {{ session.month }}
-              </p>
-
-              <p class="mt-2 font-display text-xl text-forest">
-                {{ session.date }}
-              </p>
-            </div>
-
-            <div>
-              <h3 class="font-display text-xl text-forest sm:text-2xl">
-                {{ session.title }}
-              </h3>
-
-              <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-text-main/60">
-                <span class="inline-flex items-center gap-2">
-                  <MapPin :size="15" />
-                  {{ session.location }}
-                </span>
-
-                <span class="inline-flex items-center gap-2">
-                  <Clock :size="15" />
-                  {{ session.type }}
-                </span>
-              </div>
-            </div>
-
-            <a
-              :href="session.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 rounded-full border border-forest px-5 py-3 text-sm font-medium text-forest transition hover:bg-forest hover:text-white"
-            >
-              S'inscrire
-              <ExternalLink :size="15" />
-            </a>
-          </article>
-
+            Me contacter
+            <ArrowRight :size="17" />
+          </RouterLink>
         </div>
-
-        <p class="mt-8 text-center text-xs leading-6 text-text-main/50">
-          Calendrier communiqué par l'Institut Cassiopée.
-          Les dates et disponibilités sont susceptibles d'évoluer :
-          consultez la page officielle de chaque formation avant votre inscription.
-        </p>
-
       </div>
     </section>
 

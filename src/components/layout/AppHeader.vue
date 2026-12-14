@@ -42,7 +42,11 @@ onUnmounted(() => {
       <!-- NAVIGATION DESKTOP -->
       <nav class="hidden items-center gap-8 lg:flex">
         <RouterLink to="/therapie" class="nav-link">
-          Thérapie
+          Thérapie individuelle
+        </RouterLink>
+
+        <RouterLink to="/groupe" class="nav-link">
+          Thérapie systémiques
         </RouterLink>
 
         <RouterLink to="/supervision" class="nav-link">
@@ -106,7 +110,15 @@ onUnmounted(() => {
             class="mobile-nav-link"
             @click="closeMenu"
           >
-            Thérapie
+            Thérapie individuelle
+          </RouterLink>
+
+          <RouterLink
+            to="/therapie-groupe"
+            class="mobile-nav-link"
+            @click="closeMenu"
+          >
+            Thérapie de groupe
           </RouterLink>
 
           <RouterLink
@@ -158,4 +170,3 @@ onUnmounted(() => {
 
   </header>
 </template>
-
