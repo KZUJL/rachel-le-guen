@@ -3,8 +3,6 @@
 import {
   UserRound,
   UsersRound,
-  HeartHandshake,
-  Sprout,
   ArrowRight,
   MapPin,
   Video,

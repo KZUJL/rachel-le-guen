@@ -28,6 +28,7 @@ interface Resource {
   topics: ResourceTopic[]
   link?: string
   featured?: boolean
+  image?: string
 }
 
 const activeCategory = ref('Tout')
