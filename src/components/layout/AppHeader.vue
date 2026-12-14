@@ -114,7 +114,7 @@ onUnmounted(() => {
           </RouterLink>
 
           <RouterLink
-            to="/therapie-groupe"
+            to="/groupe"
             class="mobile-nav-link"
             @click="closeMenu"
           >
