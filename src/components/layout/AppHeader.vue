@@ -118,7 +118,7 @@ onUnmounted(() => {
             class="mobile-nav-link"
             @click="closeMenu"
           >
-            Thérapie de groupe
+            Thérapie systémiques
           </RouterLink>
 
           <RouterLink
