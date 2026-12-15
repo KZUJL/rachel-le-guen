@@ -126,6 +126,11 @@ export async function verifyPassword(
 
         return difference === 0;
     } catch (error) {
+        console.error("Erreur verifyPassword :", {
+            name: error instanceof Error ? error.name : "Unknown",
+            message: error instanceof Error ? error.message : String(error),
+            stack: error instanceof Error ? error.stack : undefined,
+        });
 
         return false;
     }
