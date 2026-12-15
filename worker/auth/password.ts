@@ -1,4 +1,4 @@
-
+import { pbkdf2 } from "node:crypto";
 const ITERATIONS = 600_000;
 const KEY_LENGTH = 256;
 const SALT_LENGTH = 16;
@@ -27,53 +27,30 @@ function fromBase64Url(value: string): Uint8Array {
 }
 
 
+
 async function deriveHash(
     password: string,
     salt: Uint8Array,
     iterations: number
 ): Promise<Uint8Array> {
-    let key: CryptoKey;
-
-    try {
-        key = await crypto.subtle.importKey(
-            "raw",
-            new TextEncoder().encode(password),
-            "PBKDF2",
-            false,
-            ["deriveBits"]
-        );
-    } catch (error) {
-        console.error("PBKDF2 importKey :", {
-            name: error instanceof Error ? error.name : "Unknown",
-            message: String(error),
-        });
-        throw error;
-    }
-
-    try {
-        const derivedBits = await crypto.subtle.deriveBits(
-            {
-                name: "PBKDF2",
-                salt,
-                iterations,
-                hash: "SHA-256",
-            },
-            key,
-            KEY_LENGTH
-        );
-
-        return new Uint8Array(derivedBits);
-    } catch (error) {
-        console.error("PBKDF2 deriveBits :", {
-            name: error instanceof Error ? error.name : "Unknown",
-            message: String(error),
-            saltLength: salt.length,
+    return new Promise((resolve, reject) => {
+        pbkdf2(
+            password,
+            salt,
             iterations,
-        });
-        throw error;
-    }
-}
+            KEY_LENGTH / 8,
+            "sha256",
+            (error, derivedKey) => {
+                if (error) {
+                    reject(error);
+                    return;
+                }
 
+                resolve(new Uint8Array(derivedKey));
+            }
+        );
+    });
+}
 
 export async function hashPassword(password: string): Promise<string> {
     if (password.length < 12) {
@@ -149,7 +126,7 @@ export async function verifyPassword(
 
         return difference === 0;
     } catch (error) {
-        console.error("Erreur interne verifyPassword :", error);
+
         return false;
     }
 }

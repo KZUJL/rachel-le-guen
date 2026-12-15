@@ -114,18 +114,9 @@ async function login(
             .bind(email)
             .first<AdminUser>();
 
-        console.log("Diagnostic login :", {
-            adminFound: Boolean(admin),
-            emailMatches: Boolean(admin && admin.email === email),
-            hashLength: admin?.password_hash.length,
-            hashPrefix: admin?.password_hash.slice(0, 6),
-        });
-
         const passwordMatches = admin
             ? await verifyPassword(body.password, admin.password_hash)
             : false;
-
-        console.log("Diagnostic password :", { passwordMatches });
 
         if (!admin || !passwordMatches) {
             return json(
