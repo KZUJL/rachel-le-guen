@@ -9,12 +9,12 @@ if (!password || password.length < 12) {
 }
 
 const salt = randomBytes(16);
-const hash = pbkdf2Sync(password, salt, 600000, 32, "sha256");
+const hash = pbkdf2Sync(password, salt, 100000, 32, "sha256");
 
 const passwordHash = [
     "pbkdf2",
     "sha256",
-    "600000",
+    "100000",
     salt.toString("base64url"),
     hash.toString("base64url"),
 ].join("$");

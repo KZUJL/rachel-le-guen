@@ -1,5 +1,5 @@
 import { pbkdf2 } from "node:crypto";
-const ITERATIONS = 600_000;
+const ITERATIONS = 100_000;
 const KEY_LENGTH = 256;
 const SALT_LENGTH = 16;
 
@@ -92,7 +92,7 @@ export async function verifyPassword(
 
         if (
             !Number.isSafeInteger(iterations) ||
-            iterations !== 600_000
+            iterations !== 100_000
         ) {
             return false;
         }
@@ -125,13 +125,7 @@ export async function verifyPassword(
         });
 
         return difference === 0;
-    } catch (error) {
-        console.error("Erreur verifyPassword :", {
-            name: error instanceof Error ? error.name : "Unknown",
-            message: error instanceof Error ? error.message : String(error),
-            stack: error instanceof Error ? error.stack : undefined,
-        });
-
+    } catch {
         return false;
     }
 }
