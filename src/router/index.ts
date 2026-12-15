@@ -1,6 +1,7 @@
 
 import { createRouter, createWebHistory } from 'vue-router'
 import MainLayout from '../layouts/MainLayout.vue'
+import AdminLayout from '../layouts/AdminLayout.vue'
 
 import HomeView from '../views/HomeView.vue'
 import TherapyView from '../views/TherapyView.vue'
@@ -11,6 +12,12 @@ import ContactView from '../views/ContactView.vue'
 import Resources from '../views/Resources.vue'
 import TherapieGroupeView from '../views/TherapieGroupeView.vue'
 import GroupeView from '../views/GroupeView.vue'
+
+import AdminView from '../views/AdminView.vue'
+import AdminDashboardView from '../views/AdminDashboardView.vue'
+import AdminLoginView from '../views/AdminLoginView.vue'
+import AdminPageEditorView from '../views/AdminPageEditorView.vue'
+import AdminHomePreviewView from '../views/AdminHomePreviewView.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -28,9 +35,37 @@ const router = createRouter({
                 { path: 'a-propos', component: AboutView },
                 { path: 'contact', component: ContactView },
                 { path: 'ressources', component: Resources },
+                { path: 'therapie-groupe', component: TherapieGroupeView },
+            ],
+        },
+
+        {
+            path: '/admin/login',
+            component: AdminLoginView,
+        },
+
+        {
+            path: '/admin',
+            component: AdminLayout,
+            meta: { requiresAuth: true },
+            children: [
                 {
-                    path: 'therapie-groupe', component: TherapieGroupeView
-                }
+                    path: '',
+                    component: AdminDashboardView,
+                },
+                {
+                    path: 'pages',
+                    component: AdminView,
+                },
+                {
+                    path: 'pages/accueil/apercu',
+                    component: AdminHomePreviewView,
+                },
+                {
+                    path: 'pages/accueil',
+                    component: AdminPageEditorView,
+                },
+
             ],
         },
     ],
@@ -38,6 +73,47 @@ const router = createRouter({
     scrollBehavior() {
         return { top: 0 }
     },
+})
+
+router.beforeEach(async (to) => {
+    const isLoginPage = to.path === '/admin/login'
+    const requiresAuth = to.matched.some(
+        (record) => record.meta.requiresAuth === true,
+    )
+
+    if (!isLoginPage && !requiresAuth) {
+        return true
+    }
+
+    try {
+        const response = await fetch('/api/admin/me', {
+            method: 'GET',
+            credentials: 'same-origin',
+            cache: 'no-store',
+        })
+
+        const data = await response.json()
+        const authenticated = response.ok && data.authenticated === true
+
+        if (requiresAuth && !authenticated) {
+            return {
+                path: '/admin/login',
+                query: { redirect: to.fullPath },
+            }
+        }
+
+        if (isLoginPage && authenticated) {
+            return '/admin'
+        }
+
+        return true
+    } catch {
+        if (requiresAuth) {
+            return '/admin/login'
+        }
+
+        return true
+    }
 })
 
 export default router

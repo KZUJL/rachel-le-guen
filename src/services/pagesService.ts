@@ -1,0 +1,214 @@
+
+export interface Page {
+    id: number;
+    slug: string;
+    title: string;
+    published_version_id: number | null;
+    draft_version_id: number | null;
+    created_at: string;
+    updated_at: string;
+}
+export interface PageVersion {
+    id: number;
+    version_number: number;
+    created_at: string;
+    published_at: string | null;
+    is_draft: boolean;
+    is_published: boolean;
+}
+export interface HomePageContent {
+    hero: {
+        eyebrow: string;
+        title: string;
+        titleHighlight: string;
+        description: string;
+        signature: string;
+        image: string;
+        imageAlt: string;
+        quote: string;
+        quoteAuthor: string;
+    };
+    presentation: {
+        eyebrow: string;
+        title: string;
+        paragraphs: string[];
+        button: {
+            label: string;
+            link: string;
+        };
+    };
+    activities: {
+        eyebrow: string;
+        title: string;
+        items: {
+            number: string;
+            title: string;
+            description: string;
+            link: string;
+            linkLabel: string;
+        }[];
+    };
+    contact: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        button: {
+            label: string;
+            link: string;
+        };
+    };
+}
+
+interface PagesResponse {
+    success: boolean;
+    pages: Page[];
+}
+interface PageVersionsResponse {
+    success: boolean;
+    versions: PageVersion[];
+}
+
+export async function getPageVersions(
+    slug: string
+): Promise<PageVersion[]> {
+    const response = await fetch(
+        `/api/admin/pages/${encodeURIComponent(slug)}/versions`
+    );
+
+    const data: PageVersionsResponse = await response.json();
+
+    if (!response.ok || !data.success) {
+        throw new Error(
+            "Impossible de récupérer l'historique des versions."
+        );
+    }
+
+    return data.versions;
+}
+
+interface PageDetailResponse {
+    success: boolean;
+    page: {
+        id: number;
+        slug: string;
+        title: string;
+        published_version_id: number | null;
+        draft_version_id: number | null;
+        version: {
+            id: number;
+            version_number: number;
+            content: HomePageContent;
+            created_at: string;
+            published_at: string | null;
+        };
+    };
+}
+
+export async function getPages(): Promise<Page[]> {
+    const response = await fetch("/api/pages");
+
+    if (!response.ok) {
+        throw new Error("Impossible de récupérer les pages.");
+    }
+
+    const data: PagesResponse = await response.json();
+
+    if (!data.success) {
+        throw new Error("La récupération des pages a échoué.");
+    }
+
+    return data.pages;
+}
+
+export async function getPageDraft(slug: string): Promise<HomePageContent> {
+    const response = await fetch(
+        `/api/admin/pages/${encodeURIComponent(slug)}`
+    );
+
+    const data: PageDetailResponse = await response.json();
+
+    if (!response.ok || !data.success) {
+        throw new Error("Impossible de récupérer le brouillon.");
+    }
+
+    return data.page.version.content;
+}
+
+export async function savePageDraft(
+    slug: string,
+    content: HomePageContent
+): Promise<void> {
+    const response = await fetch(
+        `/api/admin/pages/${encodeURIComponent(slug)}/draft`,
+        {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ content }),
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+        throw new Error(
+            data.message ?? "Impossible d'enregistrer le brouillon."
+        );
+    }
+}
+
+export async function getPublishedPage(
+    slug: string
+): Promise<HomePageContent> {
+    const response = await fetch(
+        `/api/pages/${encodeURIComponent(slug)}`
+    )
+
+    const data = await response.json()
+
+    if (!response.ok || !data.success) {
+        throw new Error(
+            data.message ?? "Impossible de récupérer la page publiée."
+        )
+    }
+
+    return data.page.content as HomePageContent
+}
+
+export async function restorePageVersion(
+    slug: string,
+    versionId: number
+): Promise<void> {
+    const response = await fetch(
+        `/api/admin/pages/${encodeURIComponent(slug)}/restore/${versionId}`,
+        {
+            method: "POST",
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+        throw new Error(
+            data.message ?? "Impossible de restaurer cette version."
+        );
+    }
+}
+
+export async function publishPageDraft(slug: string): Promise<void> {
+    const response = await fetch(
+        `/api/admin/pages/${encodeURIComponent(slug)}/publish`,
+        {
+            method: "POST",
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+        throw new Error(
+            data.message ?? "Impossible de publier cette page."
+        );
+    }
+}

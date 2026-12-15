@@ -1,11 +1,16 @@
 
 <script setup lang="ts">
-import { Instagram, Facebook, Mail, Phone } from 'lucide-vue-next'
+import {
+  Instagram,
+  Facebook,
+  Mail,
+  Phone,
+  LockKeyhole
+} from 'lucide-vue-next'
 </script>
 
 <template>
   <footer class="bg-[#304B37] px-6 py-14 text-white/80">
-
     <div class="mx-auto max-w-7xl">
 
       <!-- CONTENU PRINCIPAL -->
@@ -34,7 +39,6 @@ import { Instagram, Facebook, Mail, Phone } from 'lucide-vue-next'
           </h3>
 
           <div class="mt-5 space-y-4 text-sm">
-
             <a
               href="tel:0689649725"
               class="flex items-center gap-3 transition hover:text-white"
@@ -50,7 +54,6 @@ import { Instagram, Facebook, Mail, Phone } from 'lucide-vue-next'
               <Mail :size="16" />
               coeur-accord2018@orange.fr
             </a>
-
           </div>
         </div>
 
@@ -61,8 +64,6 @@ import { Instagram, Facebook, Mail, Phone } from 'lucide-vue-next'
           </h3>
 
           <div class="mt-5 flex gap-3">
-
-            <!-- Remplacer les # par les véritables URL -->
             <a
               href="#"
               target="_blank"
@@ -82,10 +83,8 @@ import { Instagram, Facebook, Mail, Phone } from 'lucide-vue-next'
             >
               <Facebook :size="19" />
             </a>
-
           </div>
         </div>
-
       </div>
 
       <!-- BAS DU FOOTER -->
@@ -95,7 +94,8 @@ import { Instagram, Facebook, Mail, Phone } from 'lucide-vue-next'
           © {{ new Date().getFullYear() }} Rachel Le Guen. Tous droits réservés.
         </p>
 
-        <div class="flex flex-wrap justify-center gap-6">
+        <div class="flex flex-wrap items-center justify-center gap-6">
+
           <RouterLink
             to="/mentions-legales"
             class="transition hover:text-white"
@@ -109,10 +109,17 @@ import { Instagram, Facebook, Mail, Phone } from 'lucide-vue-next'
           >
             Politique de confidentialité
           </RouterLink>
+
+          <RouterLink
+            to="/admin/login"
+            class="inline-flex items-center gap-1.5 transition hover:text-white"
+          >
+            <LockKeyhole :size="13" />
+            Espace administration
+          </RouterLink>
+
         </div>
-
       </div>
-
     </div>
   </footer>
 </template>
