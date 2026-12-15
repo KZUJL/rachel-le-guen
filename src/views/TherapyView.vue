@@ -8,7 +8,15 @@ import {
   Video,
   Clock,
   ShieldCheck,
+  CalendarDays,
 } from 'lucide-vue-next'
+interface GroupTherapyGroup {
+  name: string
+  schedule?: string
+  dates: string[]
+}
+
+const groupTherapyGroups: GroupTherapyGroup[] = []
 </script>
 
 <template>
@@ -376,54 +384,47 @@ import {
 
         <!-- INDIVIDUEL -->
         <article class="rounded-[2rem] bg-rose-soft p-8 sm:p-10">
-            <div class="flex h-14 w-14 items-center justify-center rounded-full bg-white/70 text-forest">
+          <div class="flex h-14 w-14 items-center justify-center rounded-full bg-white/70 text-forest">
             <UserRound :size="26" />
-            </div>
+          </div>
 
-            <h3 class="mt-6 font-display text-2xl text-forest">
+          <h3 class="mt-6 font-display text-2xl text-forest">
             En individuel
-            </h3>
+          </h3>
 
-            <p class="mt-4 leading-7 text-text-main/70">
-            Les constellations systémiques familiales sont également
-            proposées en individuel.
-            </p>
+          <p class="mt-4 leading-7 text-text-main/70">
+            Un accompagnement personnalisé pour explorer votre vécu,
+            mieux comprendre vos émotions et vos relations, et avancer
+            à votre rythme dans un cadre sécurisant.
+          </p>
 
-            <div class="mt-7 flex items-center gap-3 border-t border-forest/15 pt-6 text-sm text-forest">
+          <div class="mt-7 flex items-center gap-3 border-t border-forest/15 pt-6 text-sm text-forest">
             <Clock :size="19" />
-            <span>Durée : environ 2 heures</span>
-            </div>
+            <span>Durée définie selon vos besoins et l'accompagnement proposé.</span>
+          </div>
         </article>
 
         <!-- GROUPE -->
         <article class="rounded-[2rem] bg-sage p-8 sm:p-10">
-            <div class="flex h-14 w-14 items-center justify-center rounded-full bg-white/70 text-forest">
+          <div class="flex h-14 w-14 items-center justify-center rounded-full bg-white/70 text-forest">
             <UsersRound :size="26" />
-            </div>
+          </div>
 
-            <h3 class="mt-6 font-display text-2xl text-forest">
+          <h3 class="mt-6 font-display text-2xl text-forest">
             En groupe
-            </h3>
+          </h3>
 
-            <p class="mt-4 leading-7 text-text-main/70">
-            Les ateliers systémiques et constellations familiales
-            sont proposés sous plusieurs formats.
-            </p>
+          <p class="mt-4 leading-7 text-text-main/70">
+            Un espace thérapeutique collectif pour explorer ses
+            ressentis, mieux comprendre ses fonctionnements et
+            expérimenter de nouvelles façons d'être en relation
+            avec soi-même et avec les autres.
+          </p>
 
-            <div class="mt-7 space-y-3 border-t border-forest/15 pt-6 text-sm text-text-main/75">
-            <p class="flex items-center gap-3">
-                <Clock :size="17" class="text-forest" />
-                Demi-journée
-            </p>
-            <p class="flex items-center gap-3">
-                <Clock :size="17" class="text-forest" />
-                Journée complète
-            </p>
-            <p class="flex items-center gap-3">
-                <Clock :size="17" class="text-forest" />
-                Week-end
-            </p>
-            </div>
+          <div class="mt-7 flex items-center gap-3 border-t border-forest/15 pt-6 text-sm text-forest">
+            <UsersRound :size="19" />
+            <span>Un accompagnement au sein d'un groupe</span>
+          </div>
         </article>
 
         </div>
@@ -473,14 +474,118 @@ import {
 
         </div>
 
-        <div class="mt-10 rounded-2xl border border-text-main/10 bg-white/60 p-6 text-center">
+        <!-- <div class="mt-10 rounded-2xl border border-text-main/10 bg-white/60 p-6 text-center">
         <p class="text-sm leading-7 text-text-main/65">
             Les tarifs ne sont pas indiqués sur le site actuel.
             Les informations tarifaires restent à communiquer.
         </p>
-        </div>
+        </div> -->
 
     </div>
+    </section>
+
+    <!-- AGENDA THERAPIE DE GROUPE -->
+    <section
+      id="agenda-groupe"
+      class="bg-white/60 px-6 py-20 lg:px-10 lg:py-24"
+    >
+      <div class="mx-auto max-w-7xl">
+
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
+            L'agenda
+          </span>
+
+          <h2 class="mt-4 font-display text-4xl text-forest sm:text-5xl">
+            Les prochains groupes de thérapie.
+          </h2>
+
+          <p class="mt-5 leading-8 text-text-main/65">
+            Découvrez les prochains groupes proposés par Rachel,
+            leurs créneaux et les dates des rencontres.
+          </p>
+        </div>
+
+        <div
+          v-if="groupTherapyGroups.length"
+          class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+        >
+          <article
+            v-for="group in groupTherapyGroups"
+            :key="group.name"
+            class="rounded-[1.75rem] bg-sage/70 p-8"
+          >
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-white/70 text-forest">
+              <UsersRound :size="25" />
+            </div>
+
+            <h3 class="mt-6 font-display text-2xl text-forest">
+              {{ group.name }}
+            </h3>
+
+            <p
+              v-if="group.schedule"
+              class="mt-3 flex items-center gap-2 text-sm text-text-main/70"
+            >
+              <Clock :size="17" />
+              {{ group.schedule }}
+            </p>
+
+            <div class="mt-6 border-t border-forest/15 pt-5">
+              <p class="mb-3 text-sm font-semibold text-forest">
+                Dates des rencontres
+              </p>
+
+              <ul class="space-y-3">
+                <li
+                  v-for="date in group.dates"
+                  :key="date"
+                  class="flex items-center gap-3 text-sm text-text-main/75"
+                >
+                  <CalendarDays :size="17" class="shrink-0 text-forest" />
+                  {{ date }}
+                </li>
+              </ul>
+            </div>
+
+            <RouterLink
+              to="/contact"
+              class="mt-7 inline-flex items-center gap-2 text-sm font-medium text-forest transition-all hover:gap-3"
+            >
+              Contacter Rachel
+              <ArrowRight :size="17" />
+            </RouterLink>
+          </article>
+        </div>
+
+        <div
+          v-else
+          class="mx-auto mt-14 max-w-3xl rounded-[1.75rem] bg-cream px-8 py-12 text-center sm:px-12"
+        >
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sage text-forest">
+            <CalendarDays :size="28" />
+          </div>
+
+          <h3 class="mt-6 font-display text-2xl text-forest sm:text-3xl">
+            Aucun groupe planifié pour le moment
+          </h3>
+
+          <p class="mx-auto mt-4 max-w-xl leading-8 text-text-main/65">
+            Les prochaines dates des groupes de thérapie seront communiquées prochainement.
+            Pour toute question ou pour obtenir des renseignements sur les modalités
+            de participation, vous pouvez contacter Rachel.
+          </p>
+
+          <RouterLink
+            to="/contact"
+            class="mt-7 inline-flex items-center gap-3 rounded-full bg-forest px-7 py-3 text-sm font-medium text-white transition hover:-translate-y-1 hover:bg-forest/90"
+          >
+            Me contacter
+            <ArrowRight :size="17" />
+          </RouterLink>
+        </div>
+
+      </div>
     </section>
 
     <!-- CONTACT -->

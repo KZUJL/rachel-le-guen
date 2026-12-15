@@ -78,7 +78,14 @@ const formats = [
     title: 'Week-end',
     description: 'Un format immersif en groupe.',
   },
+  
 ]
+const groupSessions: {
+  date: string
+  time?: string
+  format?: string
+  location?: string
+}[] = []
 </script>
 
 
@@ -565,6 +572,96 @@ const formats = [
         </div>
       </div>
     </section>
+
+    <!-- AGENDA DES SEANCES DE GROUPE -->
+<section
+  id="prochaines-dates"
+  class="bg-white/60 px-6 py-20 lg:px-10 lg:py-24"
+>
+  <div class="mx-auto max-w-7xl">
+
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="text-xs font-medium uppercase tracking-[0.2em] text-forest">
+        L'agenda
+      </span>
+
+      <h2 class="mt-4 font-display text-4xl text-forest sm:text-5xl">
+        Les prochaines dates de séances en groupe.
+      </h2>
+
+      <p class="mt-5 leading-8 text-text-main/65">
+        Retrouvez ici les prochaines dates des séances de constellations
+        systémiques proposées par Rachel.
+      </p>
+    </div>
+
+    <div v-if="groupSessions.length" class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <article
+        v-for="session in groupSessions"
+        :key="session.date"
+        class="rounded-[1.75rem] bg-sage/70 p-8"
+      >
+        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-white/70 text-forest">
+          <CalendarDays :size="25" />
+        </div>
+
+        <p class="mt-6 font-display text-2xl text-forest">
+          {{ session.date }}
+        </p>
+
+        <p v-if="session.time" class="mt-3 flex items-center gap-2 text-sm text-text-main/70">
+          <Clock :size="17" />
+          {{ session.time }}
+        </p>
+
+        <p v-if="session.format" class="mt-2 text-sm text-text-main/70">
+          {{ session.format }}
+        </p>
+
+        <p v-if="session.location" class="mt-2 flex items-center gap-2 text-sm text-text-main/70">
+          <MapPin :size="17" />
+          {{ session.location }}
+        </p>
+
+        <RouterLink
+          to="/contact"
+          class="mt-7 inline-flex items-center gap-2 text-sm font-medium text-forest hover:gap-3 transition-all"
+        >
+          Demander des informations
+          <ArrowRight :size="17" />
+        </RouterLink>
+      </article>
+    </div>
+
+    <div
+      v-else
+      class="mx-auto mt-14 max-w-3xl rounded-[1.75rem] bg-cream px-8 py-12 text-center sm:px-12"
+    >
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/70 text-forest">
+        <CalendarDays :size="30" />
+      </div>
+
+      <h3 class="mt-6 font-display text-2xl text-forest">
+        Les prochaines dates arrivent bientôt.
+      </h3>
+
+      <p class="mt-4 leading-7 text-text-main/70">
+        Vous souhaitez participer à une séance de constellations
+        systémiques ou obtenir davantage d'informations ?
+        N'hésitez pas à contacter Rachel.
+      </p>
+
+      <RouterLink
+        to="/contact"
+        class="mt-7 inline-flex items-center gap-3 rounded-full bg-forest px-7 py-4 text-sm font-medium text-white transition hover:-translate-y-1 hover:bg-forest/90"
+      >
+        Contacter Rachel
+        <ArrowRight :size="17" />
+      </RouterLink>
+    </div>
+
+  </div>
+</section>
 
     <!-- CTA -->
     <section class="relative isolate overflow-hidden px-6 pb-24 pt-8 lg:px-10 lg:pb-32">
