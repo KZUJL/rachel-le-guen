@@ -106,12 +106,24 @@ export async function verifyPassword(
         }
 
         const actualHash = await deriveHash(password, salt, iterations);
+        console.log("Diagnostic PBKDF2 :", {
+            passwordLength: password.length,
+            passwordByteLength: new TextEncoder().encode(password).length,
+            iterations,
+            saltLength: salt.length,
+            expectedHashLength: expectedHash.length,
+            actualHashLength: actualHash.length,
+        });
 
         let difference = 0;
 
         for (let i = 0; i < actualHash.length; i++) {
             difference |= actualHash[i] ^ expectedHash[i];
         }
+        console.log("Diagnostic comparaison :", {
+            difference,
+            matches: difference === 0,
+        });
 
         return difference === 0;
     } catch (error) {
