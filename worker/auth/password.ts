@@ -26,32 +26,54 @@ function fromBase64Url(value: string): Uint8Array {
     return Uint8Array.from(binary, char => char.charCodeAt(0));
 }
 
+
 async function deriveHash(
     password: string,
     salt: Uint8Array,
     iterations: number
 ): Promise<Uint8Array> {
-    const key = await crypto.subtle.importKey(
-        "raw",
-        new TextEncoder().encode(password),
-        "PBKDF2",
-        false,
-        ["deriveBits"]
-    );
+    let key: CryptoKey;
 
-    const derivedBits = await crypto.subtle.deriveBits(
-        {
-            name: "PBKDF2",
-            salt,
+    try {
+        key = await crypto.subtle.importKey(
+            "raw",
+            new TextEncoder().encode(password),
+            "PBKDF2",
+            false,
+            ["deriveBits"]
+        );
+    } catch (error) {
+        console.error("PBKDF2 importKey :", {
+            name: error instanceof Error ? error.name : "Unknown",
+            message: String(error),
+        });
+        throw error;
+    }
+
+    try {
+        const derivedBits = await crypto.subtle.deriveBits(
+            {
+                name: "PBKDF2",
+                salt,
+                iterations,
+                hash: "SHA-256",
+            },
+            key,
+            KEY_LENGTH
+        );
+
+        return new Uint8Array(derivedBits);
+    } catch (error) {
+        console.error("PBKDF2 deriveBits :", {
+            name: error instanceof Error ? error.name : "Unknown",
+            message: String(error),
+            saltLength: salt.length,
             iterations,
-            hash: "SHA-256",
-        },
-        key,
-        KEY_LENGTH
-    );
-
-    return new Uint8Array(derivedBits);
+        });
+        throw error;
+    }
 }
+
 
 export async function hashPassword(password: string): Promise<string> {
     if (password.length < 12) {
