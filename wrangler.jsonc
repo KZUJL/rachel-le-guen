@@ -1,0 +1,12 @@
+
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "rachel-le-guen",
+  "compatibility_date": "2026-12-15",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "not_found_handling": "single-page-application"
+  }
+}
