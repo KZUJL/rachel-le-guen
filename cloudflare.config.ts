@@ -29,7 +29,6 @@ export default defineConfig({
 				id: "45ca0fbe-f2bc-4950-a106-f15ec12cf244",
 				name: "rachel-le-guen-db",
 			}),
-			ADMIN_SETUP_SECRET: bindings.secret(),
 		},
 	}),
 });
