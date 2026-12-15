@@ -105,23 +105,35 @@ async function login(
     }
 
     try {
+
         const admin = await env.DB.prepare(`
-      SELECT id, email, password_hash
-      FROM admin_users
-      WHERE email = ?
-    `)
+            SELECT id, email, password_hash
+            FROM admin_users
+            WHERE email = ?
+        `)
             .bind(email)
             .first<AdminUser>();
 
-        if (
-            !admin ||
-            !(await verifyPassword(body.password, admin.password_hash))
-        ) {
+        console.log("Diagnostic login :", {
+            adminFound: Boolean(admin),
+            emailMatches: Boolean(admin && admin.email === email),
+            hashLength: admin?.password_hash.length,
+            hashPrefix: admin?.password_hash.slice(0, 6),
+        });
+
+        const passwordMatches = admin
+            ? await verifyPassword(body.password, admin.password_hash)
+            : false;
+
+        console.log("Diagnostic password :", { passwordMatches });
+
+        if (!admin || !passwordMatches) {
             return json(
                 { success: false, message: "Identifiants incorrects." },
                 401,
             );
         }
+
 
         const session = await createSession(env, admin.id);
 
