@@ -114,7 +114,8 @@ export async function verifyPassword(
         }
 
         return difference === 0;
-    } catch {
+    } catch (error) {
+        console.error("Erreur interne verifyPassword :", error);
         return false;
     }
 }
