@@ -1,14 +1,22 @@
 
 import { handleAdminRequest } from "./routes/admin.js";
 import { handlePagesRequest } from "./routes/pages.js";
+import { handleImagesRequest } from "./routes/images.js";
 
 interface Env {
     DB: D1Database;
+    IMAGES: R2Bucket;
 }
 
 export default {
     async fetch(request: Request, env: Env): Promise<Response> {
         const url = new URL(request.url);
+        // Gestion des images R2
+        const imagesResponse = await handleImagesRequest(request, env);
+
+        if (imagesResponse) {
+            return imagesResponse;
+        }
 
         // Routes de gestion des pages
         const pagesResponse = await handlePagesRequest(request, env);

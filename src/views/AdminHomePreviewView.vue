@@ -1,30 +1,18 @@
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowLeft } from 'lucide-vue-next'
 import HomePageContentView from '../components/home/HomePageContentView.vue'
-import { PREVIEW_CHANNEL } from '../services/previewService'
+import { getHomePreview } from '../services/previewService'
 import type { HomePageContent } from '../services/pagesService'
 
 const router = useRouter()
 const content = ref<HomePageContent | null>(null)
-let channel: BroadcastChannel | null = null
+// let channel: BroadcastChannel | null = null
 
 onMounted(() => {
-    channel = new BroadcastChannel(PREVIEW_CHANNEL)
-
-    channel.onmessage = (event: MessageEvent) => {
-        if (event.data?.type === 'HOME_PREVIEW') {
-            content.value = event.data.content as HomePageContent
-        }
-    }
-
-    channel.postMessage({ type: 'PREVIEW_READY' })
-})
-
-onUnmounted(() => {
-    channel?.close()
+    content.value = getHomePreview()
 })
 </script>
 

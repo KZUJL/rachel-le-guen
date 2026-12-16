@@ -1,6 +1,7 @@
 
 export interface SessionEnv {
     DB: D1Database;
+    IMAGES: R2Bucket;
 }
 
 const SESSION_DURATION_DAYS = 7;

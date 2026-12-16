@@ -20,10 +20,11 @@ const passwordHash = [
 ].join("$");
 
 const sql = `
-INSERT INTO admin_users (email, password_hash)
-VALUES ('coeur-accord2018@orange.fr', '${passwordHash}');
+UPDATE admin_users
+SET password_hash = '${passwordHash}'
+WHERE email = 'coeur-accord2018@orange.fr';
 `;
 
-writeFileSync("scripts/create-admin.sql", sql.trim() + "\n", "utf8");
+writeFileSync("scripts/update-admin.sql", sql.trim() + "\n", "utf8");
 
-console.log("Fichier SQL administrateur généré.");
+console.log("Fichier SQL de mise à jour généré.");

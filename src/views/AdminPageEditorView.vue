@@ -19,7 +19,8 @@ import {
     CheckCircle2,
     Eye,
 } from 'lucide-vue-next'
-import { openHomePreview } from '../services/previewService'
+import { getHomePreview, setHomePreview } from '../services/previewService'
+import { uploadImage } from '../services/imagesService'
 
 const router = useRouter()
 
@@ -38,9 +39,70 @@ const restoringVersionId = ref<number | null>(null)
 const publishing = ref(false)
 const showPublishConfirmation = ref(false)
 
+const uploadingImage = ref(false)
+const imageUploadError = ref<string | null>(null)
+const imageUploadSuccess = ref(false)
+
+async function handleHeroImageUpload(event: Event) {
+    const input = event.target as HTMLInputElement
+    const file = input.files?.[0]
+
+    if (!file || !content.value) return
+
+    imageUploadError.value = null
+    imageUploadSuccess.value = false
+
+    const allowedTypes = [
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+    ]
+
+    if (!allowedTypes.includes(file.type)) {
+        imageUploadError.value =
+            'Format non accepté. Choisissez une image JPEG, PNG ou WebP.'
+        input.value = ''
+        return
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        imageUploadError.value =
+            'Votre image ne doit pas dépasser 5 Mo.'
+        input.value = ''
+        return
+    }
+
+    uploadingImage.value = true
+
+    try {
+        const imageUrl = await uploadImage(file)
+
+        content.value.hero.image = imageUrl
+        imageUploadSuccess.value = true
+    } catch (err) {
+        imageUploadError.value = err instanceof Error
+            ? err.message
+            : "Impossible d'envoyer l'image."
+    } finally {
+        uploadingImage.value = false
+        input.value = ''
+    }
+}
+
 onMounted(async () => {
     try {
-        content.value = await getPageDraft('accueil')
+        const savedPreview = getHomePreview()
+
+        if (savedPreview) {
+            // On revient de la prévisualisation :
+            // on restaure les modifications en mémoire.
+            content.value = savedPreview
+        } else {
+            // Première ouverture de l'éditeur :
+            // on charge le brouillon depuis D1.
+            content.value = await getPageDraft('accueil')
+        }
+
         await loadVersions()
     } catch (err) {
         error.value = err instanceof Error
@@ -160,7 +222,8 @@ function previewDraft() {
     if (!content.value) return
 
     try {
-        openHomePreview(content.value)
+        setHomePreview(content.value)
+        router.push('/admin/pages/accueil/apercu')
     } catch (err) {
         error.value = err instanceof Error
             ? err.message
@@ -322,9 +385,61 @@ function previewDraft() {
                         <input v-model="content.hero.signature" type="text" class="w-full rounded-lg border border-stone-300 px-3 py-2" />
                     </div>
 
-                    <div>
-                        <label class="mb-2 block text-sm font-medium text-stone-700">Chemin de l'image</label>
-                        <input v-model="content.hero.image" type="text" class="w-full rounded-lg border border-stone-300 px-3 py-2" />
+                    <div class="space-y-3">
+                        <label class="block text-sm font-medium text-stone-700">
+                            Image de la bannière
+                        </label>
+
+                        <div
+                            v-if="content.hero.image"
+                            class="overflow-hidden rounded-xl border border-stone-200 bg-stone-50"
+                        >
+                            <img
+                                :src="content.hero.image"
+                                :alt="content.hero.imageAlt"
+                                class="h-56 w-full object-cover"
+                            />
+                        </div>
+
+                        <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            :disabled="uploadingImage"
+                            @change="handleHeroImageUpload"
+                            class="block w-full text-sm text-stone-600
+                                file:mr-4 file:rounded-lg file:border-0
+                                file:bg-green-800 file:px-4 file:py-2
+                                file:font-medium file:text-white
+                                hover:file:bg-green-900
+                                disabled:opacity-50"
+                        />
+
+                        <p class="text-xs text-stone-500">
+                            Formats acceptés : JPEG, PNG et WebP. Taille maximale : 5 Mo.
+                        </p>
+
+                        <div
+                            v-if="uploadingImage"
+                            class="flex items-center gap-2 text-sm text-stone-500"
+                        >
+                            <LoaderCircle :size="16" class="animate-spin" />
+                            Envoi de l'image en cours...
+                        </div>
+
+                        <p
+                            v-if="imageUploadError"
+                            class="text-sm text-red-600"
+                        >
+                            {{ imageUploadError }}
+                        </p>
+
+                        <p
+                            v-if="imageUploadSuccess"
+                            class="text-sm text-green-700"
+                        >
+                            Image envoyée avec succès !
+                            Pensez à enregistrer votre brouillon.
+                        </p>
                     </div>
 
                     <div>
@@ -372,11 +487,6 @@ function previewDraft() {
                         <label class="mb-2 block text-sm font-medium text-stone-700">Texte du bouton</label>
                         <input v-model="content.presentation.button.label" type="text" class="w-full rounded-lg border border-stone-300 px-3 py-2" />
                     </div>
-
-                    <div>
-                        <label class="mb-2 block text-sm font-medium text-stone-700">Lien du bouton</label>
-                        <input v-model="content.presentation.button.link" type="text" class="w-full rounded-lg border border-stone-300 px-3 py-2" />
-                    </div>
                 </section>
 
                 <!-- ACTIVITES -->
@@ -410,10 +520,10 @@ function previewDraft() {
                             <textarea v-model="activity.description" rows="2" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2" />
                         </div>
 
-                        <div>
+                        <!-- <div>
                             <label class="mb-1 block text-sm text-stone-600">Lien</label>
                             <input v-model="activity.link" type="text" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2" />
-                        </div>
+                        </div> -->
 
                         <div>
                             <label class="mb-1 block text-sm text-stone-600">Texte du lien</label>
@@ -444,11 +554,6 @@ function previewDraft() {
                     <div>
                         <label class="mb-2 block text-sm font-medium text-stone-700">Texte du bouton</label>
                         <input v-model="content.contact.button.label" type="text" class="w-full rounded-lg border border-stone-300 px-3 py-2" />
-                    </div>
-
-                    <div>
-                        <label class="mb-2 block text-sm font-medium text-stone-700">Lien du bouton</label>
-                        <input v-model="content.contact.button.link" type="text" class="w-full rounded-lg border border-stone-300 px-3 py-2" />
                     </div>
                 </section>
 

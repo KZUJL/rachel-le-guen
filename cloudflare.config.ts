@@ -21,13 +21,17 @@ export default defineConfig({
 
 		assets: {
 			notFoundHandling: "single-page-application",
-			runWorkerFirst: ["/api/*"],
+			runWorkerFirst: ["/api/*", "/media/*"],
 		},
 
 		env: {
 			DB: bindings.d1({
 				id: "45ca0fbe-f2bc-4950-a106-f15ec12cf244",
 				name: "rachel-le-guen-db",
+			}),
+
+			IMAGES: bindings.r2({
+				name: "rachel-le-guen-images",
 			}),
 		},
 	}),
