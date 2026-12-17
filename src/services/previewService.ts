@@ -1,9 +1,9 @@
-
 import { ref } from 'vue'
 import type {
     HomePageContent,
     TherapyPageContent,
     GroupTherapyPageContent,
+    SystemicConstellationsPageContent,
 } from './pagesService'
 
 // Aperçu Accueil
@@ -14,6 +14,10 @@ const therapyPreviewContent = ref<TherapyPageContent | null>(null)
 
 // Aperçu Thérapie de groupe
 const groupTherapyPreviewContent = ref<GroupTherapyPageContent | null>(null)
+
+// Aperçu Constellations systémiques
+const systemicConstellationsPreviewContent =
+    ref<SystemicConstellationsPageContent | null>(null)
 
 // -------------------------
 // ACCUEIL
@@ -65,4 +69,24 @@ export function getGroupTherapyPreview(): GroupTherapyPageContent | null {
 
 export function clearGroupTherapyPreview(): void {
     groupTherapyPreviewContent.value = null
+}
+
+// -------------------------
+// CONSTELLATIONS SYSTÉMIQUES
+// -------------------------
+
+export function setSystemicConstellationsPreview(
+    content: SystemicConstellationsPageContent
+): void {
+    systemicConstellationsPreviewContent.value = JSON.parse(
+        JSON.stringify(content)
+    ) as SystemicConstellationsPageContent
+}
+
+export function getSystemicConstellationsPreview(): SystemicConstellationsPageContent | null {
+    return systemicConstellationsPreviewContent.value
+}
+
+export function clearSystemicConstellationsPreview(): void {
+    systemicConstellationsPreviewContent.value = null
 }

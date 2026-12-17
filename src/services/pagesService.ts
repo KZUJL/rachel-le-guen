@@ -253,6 +253,123 @@ export interface GroupTherapyPageContent {
 }
 
 
+/**
+ * Contenu éditorial de la page Constellations systémiques.
+ * Les icônes, liens internes et éléments de mise en page restent gérés dans Vue.
+ */
+export interface SystemicConstellationsPageContent {
+    hero: {
+        eyebrow: string;
+        title: string;
+        titleHighlight: string;
+        description: string;
+        primaryButtonLabel: string;
+        secondaryButtonLabel: string;
+    };
+
+    introduction: {
+        eyebrow: string;
+        title: string;
+        paragraphs: string[];
+        quote: string;
+        quoteAuthor: string;
+    };
+
+    benefits: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        items: {
+            title: string;
+            description: string;
+        }[];
+    };
+
+    roles: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        items: {
+            title: string;
+            intro: string;
+            points: string[];
+        }[];
+    };
+
+    particularity: {
+        eyebrow: string;
+        title: string;
+        paragraphs: string[];
+        quote: string;
+    };
+
+    safeguards: {
+        eyebrow: string;
+        title: string;
+        paragraphs: string[];
+        stepsTitle: string;
+        steps: {
+            title: string;
+            description: string;
+        }[];
+    };
+
+    formats: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        items: {
+            title: string;
+            description: string;
+        }[];
+        individual: {
+            title: string;
+            description: string;
+        };
+        group: {
+            title: string;
+            description: string;
+        };
+    };
+
+    locations: {
+        eyebrow: string;
+        title: string;
+        inPerson: {
+            title: string;
+            description: string;
+            address: string;
+        };
+        remote: {
+            title: string;
+            description: string;
+            buttonLabel: string;
+        };
+    };
+
+    agenda: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        emptyTitle: string;
+        emptyDescription: string;
+        sessions: {
+            date: string;
+            time?: string;
+            format?: string;
+            location?: string;
+        }[];
+    };
+
+    contact: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        buttonLabel: string;
+    };
+}
+
+
 interface PagesResponse {
     success: boolean;
     pages: Page[];

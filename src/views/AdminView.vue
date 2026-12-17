@@ -22,7 +22,7 @@ onMounted(async () => {
 })
 
 function isEditable(page: Page) {
-    return ['accueil', 'therapie', 'therapie-groupe'].includes(page.slug)
+    return ['accueil', 'therapie', 'therapie-groupe', 'groupe'].includes(page.slug)
 }
 </script>
 
@@ -71,7 +71,6 @@ function isEditable(page: Page) {
                         v-for="page in pages"
                         :key="page.id"
                     >
-                        <!-- PAGE MODIFIABLE -->
                         <RouterLink
                             v-if="isEditable(page)"
                             :to="`/admin/pages/${page.slug}`"
@@ -110,7 +109,6 @@ function isEditable(page: Page) {
                             </div>
                         </RouterLink>
 
-                        <!-- PAGES PAS ENCORE MODIFIABLES -->
                         <div
                             v-else
                             class="flex items-center justify-between gap-4 p-5"

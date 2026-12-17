@@ -22,6 +22,8 @@ import AdminTherapyPreviewView from '../views/AdminTherapyPreviewView.vue'
 import TherapyPageEditorView from '../views/TherapyPageEditorView.vue'
 import AdminGroupTherapyPreviewView from '../views/AdminGroupTherapyPreviewView.vue'
 import GroupTherapyPageEditorView from '../views/GroupTherapyPageEditorView.vue'
+import SystemicConstellationsPageEditorView from '../views/SystemicConstellationsPageEditorView.vue'
+import AdminSystemicConstellationsPreviewView from '../views/AdminSystemicConstellationsPreviewView.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -85,7 +87,14 @@ const router = createRouter({
                     path: 'pages/therapie-groupe',
                     component: GroupTherapyPageEditorView,
                 },
-
+                {
+                    path: 'pages/groupe',
+                    component: SystemicConstellationsPageEditorView,
+                },
+                {
+                    path: 'pages/groupe/apercu',
+                    component: AdminSystemicConstellationsPreviewView,
+                },
             ],
         },
     ],
