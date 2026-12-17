@@ -7,6 +7,7 @@ import type {
     SystemicConstellationsPageContent,
     SupervisionPageContent,
     TrainingPageContent,
+    AboutPageContent,
 } from './pagesService'
 
 // Aperçu Accueil
@@ -27,6 +28,9 @@ const supervisionPreviewContent = ref<SupervisionPageContent | null>(null)
 
 // Aperçu Formation
 const trainingPreviewContent = ref<TrainingPageContent | null>(null)
+
+// Aperçu À propos
+const aboutPreviewContent = ref<AboutPageContent | null>(null)
 
 // -------------------------
 // ACCUEIL
@@ -134,4 +138,22 @@ export function getTrainingPreview(): TrainingPageContent | null {
 
 export function clearTrainingPreview(): void {
     trainingPreviewContent.value = null
+}
+
+// -------------------------
+// À PROPOS
+// -------------------------
+
+export function setAboutPreview(content: AboutPageContent): void {
+    aboutPreviewContent.value = JSON.parse(
+        JSON.stringify(content)
+    ) as AboutPageContent
+}
+
+export function getAboutPreview(): AboutPageContent | null {
+    return aboutPreviewContent.value
+}
+
+export function clearAboutPreview(): void {
+    aboutPreviewContent.value = null
 }

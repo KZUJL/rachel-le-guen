@@ -481,6 +481,69 @@ export interface TrainingPageContent {
     };
 }
 
+/**
+ * Contenu éditorial de la page À propos.
+ * Les icônes, couleurs et éléments de mise en page restent gérés dans Vue.
+ */
+export interface AboutPageContent {
+    hero: {
+        eyebrow: string;
+        title: string;
+        titleHighlight: string;
+        description: string;
+    };
+
+    presentation: {
+        eyebrow: string;
+        title: string;
+        paragraphs: string[];
+        signature: string;
+        signatureAuthor: string;
+    };
+
+    journey: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        activities: {
+            title: string;
+            paragraphs: string[];
+        }[];
+    };
+
+    approaches: {
+        title: string;
+        items: string[];
+    };
+
+    security: {
+        eyebrow: string;
+        title: string;
+        paragraphs: string[];
+        quote: string;
+        quoteCaption: string;
+    };
+
+    ethics: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        items: {
+            title: string;
+            description: string;
+        }[];
+        closing: string;
+    };
+
+    contact: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        buttonLabel: string;
+        buttonLink: string;
+    };
+}
+
 
 interface PagesResponse {
     success: boolean;
