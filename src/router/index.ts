@@ -24,6 +24,8 @@ import AdminGroupTherapyPreviewView from '../views/AdminGroupTherapyPreviewView.
 import GroupTherapyPageEditorView from '../views/GroupTherapyPageEditorView.vue'
 import SystemicConstellationsPageEditorView from '../views/SystemicConstellationsPageEditorView.vue'
 import AdminSystemicConstellationsPreviewView from '../views/AdminSystemicConstellationsPreviewView.vue'
+import SupervisionPageEditorView from '../views/SupervisionPageEditorView.vue'
+import AdminSupervisionPreviewView from '../views/AdminSupervisionPreviewView.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -94,6 +96,14 @@ const router = createRouter({
                 {
                     path: 'pages/groupe/apercu',
                     component: AdminSystemicConstellationsPreviewView,
+                },
+                {
+                    path: 'pages/supervision/apercu',
+                    component: AdminSupervisionPreviewView,
+                },
+                {
+                    path: 'pages/supervision',
+                    component: SupervisionPageEditorView,
                 },
             ],
         },

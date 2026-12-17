@@ -9,9 +9,34 @@ const pages = ref<Page[]>([])
 const loading = ref(true)
 const error = ref<string | null>(null)
 
+// Ordre d'affichage souhaité dans l'administration
+const pageOrder = [
+    'accueil',
+    'therapie',
+    'therapie-groupe',
+    'groupe',
+    'supervision',
+    'formations',
+    'ateliers-stages',
+    'a-propos',
+    'ressources',
+    'contact',
+]
+
 onMounted(async () => {
     try {
-        pages.value = await getPages()
+        const fetchedPages = await getPages()
+
+        pages.value = [...fetchedPages].sort((a, b) => {
+            const indexA = pageOrder.indexOf(a.slug)
+            const indexB = pageOrder.indexOf(b.slug)
+
+            // Les pages inconnues restent à la fin
+            const orderA = indexA === -1 ? Infinity : indexA
+            const orderB = indexB === -1 ? Infinity : indexB
+
+            return orderA - orderB
+        })
     } catch (err) {
         error.value = err instanceof Error
             ? err.message
@@ -22,7 +47,13 @@ onMounted(async () => {
 })
 
 function isEditable(page: Page) {
-    return ['accueil', 'therapie', 'therapie-groupe', 'groupe'].includes(page.slug)
+    return [
+        'accueil',
+        'therapie',
+        'therapie-groupe',
+        'groupe',
+        'supervision',
+    ].includes(page.slug)
 }
 </script>
 

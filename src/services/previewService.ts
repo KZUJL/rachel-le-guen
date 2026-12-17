@@ -4,6 +4,7 @@ import type {
     TherapyPageContent,
     GroupTherapyPageContent,
     SystemicConstellationsPageContent,
+    SupervisionPageContent,
 } from './pagesService'
 
 // Aperçu Accueil
@@ -18,7 +19,8 @@ const groupTherapyPreviewContent = ref<GroupTherapyPageContent | null>(null)
 // Aperçu Constellations systémiques
 const systemicConstellationsPreviewContent =
     ref<SystemicConstellationsPageContent | null>(null)
-
+// Aperçu Supervision
+const supervisionPreviewContent = ref<SupervisionPageContent | null>(null)
 // -------------------------
 // ACCUEIL
 // -------------------------
@@ -89,4 +91,21 @@ export function getSystemicConstellationsPreview(): SystemicConstellationsPageCo
 
 export function clearSystemicConstellationsPreview(): void {
     systemicConstellationsPreviewContent.value = null
+}
+// -------------------------
+// SUPERVISION
+// -------------------------
+
+export function setSupervisionPreview(content: SupervisionPageContent): void {
+    supervisionPreviewContent.value = JSON.parse(
+        JSON.stringify(content)
+    ) as SupervisionPageContent
+}
+
+export function getSupervisionPreview(): SupervisionPageContent | null {
+    return supervisionPreviewContent.value
+}
+
+export function clearSupervisionPreview(): void {
+    supervisionPreviewContent.value = null
 }

@@ -369,6 +369,52 @@ export interface SystemicConstellationsPageContent {
     };
 }
 
+/**
+ * Contenu éditorial de la page Supervision professionnelle.
+ * Les icônes, numéros et éléments de mise en page restent gérés dans Vue.
+ */
+export interface SupervisionPageContent {
+    hero: {
+        eyebrow: string;
+        title: string;
+        titleHighlight: string;
+        description: string;
+        buttonLabel: string;
+    };
+
+    introduction: {
+        eyebrow: string;
+        title: string;
+        paragraphs: string[];
+    };
+
+    dimensions: {
+        eyebrow: string;
+        title: string;
+        ethical: {
+            title: string;
+            paragraphs: string[];
+        };
+        personal: {
+            title: string;
+            paragraphs: string[];
+        };
+    };
+
+    summary: {
+        eyebrow: string;
+        title: string;
+        paragraphs: string[];
+    };
+
+    contact: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        buttonLabel: string;
+    };
+}
+
 
 interface PagesResponse {
     success: boolean;
