@@ -16,8 +16,7 @@ const pageOrder = [
     'therapie-groupe',
     'groupe',
     'supervision',
-    'formations',
-    'ateliers-stages',
+    'formation',
     'a-propos',
     'ressources',
     'contact',
@@ -53,6 +52,7 @@ function isEditable(page: Page) {
         'therapie-groupe',
         'groupe',
         'supervision',
+        'formation',
     ].includes(page.slug)
 }
 </script>

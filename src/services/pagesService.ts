@@ -415,6 +415,72 @@ export interface SupervisionPageContent {
     };
 }
 
+/**
+ * Contenu éditorial de la page Formation.
+ * Les icônes, couleurs et éléments de mise en page restent gérés dans Vue.
+ */
+export interface TrainingPageContent {
+    hero: {
+        eyebrow: string;
+        title: string;
+        titleHighlight: string;
+        description: string;
+        calendarButtonLabel: string;
+        formationsButtonLabel: string;
+    };
+
+    presentation: {
+        eyebrow: string;
+        title: string;
+        paragraphs: string[];
+        buttonLabel: string;
+        buttonLink: string;
+        highlight: string;
+        highlightSignature: string;
+    };
+
+    formations: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        items: {
+            number: string;
+            title: string;
+            subtitle: string;
+            description: string;
+            details: string[];
+            url: string;
+        }[];
+    };
+
+    neuroConstellations: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        details: string;
+        buttonLabel: string;
+        buttonLink: string;
+    };
+
+    agenda: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        emptyTitle: string;
+        emptyDescription: string;
+        buttonLabel: string;
+        buttonLink: string;
+    };
+
+    contact: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        buttonLabel: string;
+        buttonLink: string;
+    };
+}
+
 
 interface PagesResponse {
     success: boolean;

@@ -1,3 +1,4 @@
+
 import { ref } from 'vue'
 import type {
     HomePageContent,
@@ -5,6 +6,7 @@ import type {
     GroupTherapyPageContent,
     SystemicConstellationsPageContent,
     SupervisionPageContent,
+    TrainingPageContent,
 } from './pagesService'
 
 // Aperçu Accueil
@@ -19,8 +21,13 @@ const groupTherapyPreviewContent = ref<GroupTherapyPageContent | null>(null)
 // Aperçu Constellations systémiques
 const systemicConstellationsPreviewContent =
     ref<SystemicConstellationsPageContent | null>(null)
+
 // Aperçu Supervision
 const supervisionPreviewContent = ref<SupervisionPageContent | null>(null)
+
+// Aperçu Formation
+const trainingPreviewContent = ref<TrainingPageContent | null>(null)
+
 // -------------------------
 // ACCUEIL
 // -------------------------
@@ -92,6 +99,7 @@ export function getSystemicConstellationsPreview(): SystemicConstellationsPageCo
 export function clearSystemicConstellationsPreview(): void {
     systemicConstellationsPreviewContent.value = null
 }
+
 // -------------------------
 // SUPERVISION
 // -------------------------
@@ -108,4 +116,22 @@ export function getSupervisionPreview(): SupervisionPageContent | null {
 
 export function clearSupervisionPreview(): void {
     supervisionPreviewContent.value = null
+}
+
+// -------------------------
+// FORMATION
+// -------------------------
+
+export function setTrainingPreview(content: TrainingPageContent): void {
+    trainingPreviewContent.value = JSON.parse(
+        JSON.stringify(content)
+    ) as TrainingPageContent
+}
+
+export function getTrainingPreview(): TrainingPageContent | null {
+    return trainingPreviewContent.value
+}
+
+export function clearTrainingPreview(): void {
+    trainingPreviewContent.value = null
 }

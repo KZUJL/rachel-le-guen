@@ -26,6 +26,8 @@ import SystemicConstellationsPageEditorView from '../views/SystemicConstellation
 import AdminSystemicConstellationsPreviewView from '../views/AdminSystemicConstellationsPreviewView.vue'
 import SupervisionPageEditorView from '../views/SupervisionPageEditorView.vue'
 import AdminSupervisionPreviewView from '../views/AdminSupervisionPreviewView.vue'
+import AdminTrainingPageEditor from '../views/AdminTrainingPageEditor.vue'
+import AdminTrainingPreviewView from '../views/AdminTrainingPreviewView.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -104,6 +106,14 @@ const router = createRouter({
                 {
                     path: 'pages/supervision',
                     component: SupervisionPageEditorView,
+                },
+                {
+                    path: 'pages/formation/apercu',
+                    component: AdminTrainingPreviewView,
+                },
+                {
+                    path: 'pages/formation',
+                    component: AdminTrainingPageEditor,
                 },
             ],
         },
