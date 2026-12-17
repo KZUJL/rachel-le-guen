@@ -92,7 +92,7 @@ export async function verifyPassword(
 
         if (
             !Number.isSafeInteger(iterations) ||
-            iterations !== 100_000
+            ![100_000, 600_000].includes(iterations)
         ) {
             return false;
         }
@@ -125,7 +125,8 @@ export async function verifyPassword(
         });
 
         return difference === 0;
-    } catch {
+    } catch (error) {
+        console.error("Erreur technique verifyPassword :", error);
         return false;
     }
 }

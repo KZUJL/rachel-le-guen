@@ -158,6 +158,101 @@ export interface TherapyPageContent {
     };
 }
 
+
+/**
+ * Contenu éditorial de la page Thérapie de groupe.
+ * Les icônes et les éléments de mise en page restent gérés dans Vue.
+ */
+export interface GroupTherapyPageContent {
+    hero: {
+        eyebrow: string;
+        title: string;
+        titleHighlight: string;
+        description: string;
+        buttonLabel: string;
+    };
+
+    introduction: {
+        eyebrow: string;
+        title: string;
+        paragraphs: string[];
+        quote: string;
+    };
+
+    benefits: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        items: {
+            number: string;
+            title: string;
+            text: string;
+        }[];
+    };
+
+    safeguards: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        items: {
+            title: string;
+            text: string;
+        }[];
+    };
+
+    functioning: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        steps: {
+            number: string;
+            title: string;
+            duration: string;
+            text: string;
+        }[];
+        remote: {
+            label: string;
+            title: string;
+            description: string;
+        };
+        inPerson: {
+            label: string;
+            title: string;
+            description: string;
+        };
+    };
+
+    audience: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        items: string[];
+        limitations: {
+            title: string;
+            description: string;
+            buttonLabel: string;
+        };
+    };
+
+    faq: {
+        eyebrow: string;
+        title: string;
+        items: {
+            question: string;
+            answer: string;
+        }[];
+    };
+
+    contact: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        primaryButtonLabel: string;
+        secondaryButtonLabel: string;
+    };
+}
+
+
 interface PagesResponse {
     success: boolean;
     pages: Page[];

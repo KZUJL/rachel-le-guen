@@ -20,6 +20,8 @@ import AdminPageEditorView from '../views/AdminPageEditorView.vue'
 import AdminHomePreviewView from '../views/AdminHomePreviewView.vue'
 import AdminTherapyPreviewView from '../views/AdminTherapyPreviewView.vue'
 import TherapyPageEditorView from '../views/TherapyPageEditorView.vue'
+import AdminGroupTherapyPreviewView from '../views/AdminGroupTherapyPreviewView.vue'
+import GroupTherapyPageEditorView from '../views/GroupTherapyPageEditorView.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -74,6 +76,14 @@ const router = createRouter({
                 {
                     path: 'pages/therapie',
                     component: TherapyPageEditorView,
+                },
+                {
+                    path: 'pages/therapie-groupe/apercu',
+                    component: AdminGroupTherapyPreviewView,
+                },
+                {
+                    path: 'pages/therapie-groupe',
+                    component: GroupTherapyPageEditorView,
                 },
 
             ],

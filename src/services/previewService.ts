@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import type {
     HomePageContent,
     TherapyPageContent,
+    GroupTherapyPageContent,
 } from './pagesService'
 
 // Aperçu Accueil
@@ -10,6 +11,9 @@ const homePreviewContent = ref<HomePageContent | null>(null)
 
 // Aperçu Thérapie
 const therapyPreviewContent = ref<TherapyPageContent | null>(null)
+
+// Aperçu Thérapie de groupe
+const groupTherapyPreviewContent = ref<GroupTherapyPageContent | null>(null)
 
 // -------------------------
 // ACCUEIL
@@ -45,4 +49,20 @@ export function getTherapyPreview(): TherapyPageContent | null {
 
 export function clearTherapyPreview(): void {
     therapyPreviewContent.value = null
+}
+
+// -------------------------
+// THÉRAPIE DE GROUPE
+// -------------------------
+
+export function setGroupTherapyPreview(content: GroupTherapyPageContent): void {
+    groupTherapyPreviewContent.value = JSON.parse(JSON.stringify(content))
+}
+
+export function getGroupTherapyPreview(): GroupTherapyPageContent | null {
+    return groupTherapyPreviewContent.value
+}
+
+export function clearGroupTherapyPreview(): void {
+    groupTherapyPreviewContent.value = null
 }

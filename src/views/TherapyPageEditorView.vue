@@ -218,7 +218,7 @@ function addAgendaDate(index: number) { content.value?.agenda.groups[index]?.dat
             <button type="button" class="add-button" @click="addTool"><Plus :size="15" /> Ajouter un outil</button>
             <div><label class="field-label">Durée</label><input v-model="content.formats.individual.duration" class="field-input" /></div>
             <div><label class="field-label">Texte du bouton</label><input v-model="content.formats.individual.buttonLabel" class="field-input" /></div>
-            <div><label class="field-label">Destination du bouton</label><input v-model="content.formats.individual.buttonLink" class="field-input" /></div>
+            <!-- <div><label class="field-label">Destination du bouton</label><input v-model="content.formats.individual.buttonLink" class="field-input" /></div> -->
           </div>
 
           <div class="space-y-4 rounded-lg bg-sage/40 p-5">
@@ -234,7 +234,7 @@ function addAgendaDate(index: number) { content.value?.agenda.groups[index]?.dat
             <button type="button" class="add-button" @click="addBenefit"><Plus :size="15" /> Ajouter un bénéfice</button>
             <div><label class="field-label">Fréquence / durée</label><input v-model="content.formats.group.schedule" class="field-input" /></div>
             <div><label class="field-label">Texte du bouton</label><input v-model="content.formats.group.buttonLabel" class="field-input" /></div>
-            <div><label class="field-label">Destination du bouton</label><input v-model="content.formats.group.buttonLink" class="field-input" /></div>
+            <!-- <div><label class="field-label">Destination du bouton</label><input v-model="content.formats.group.buttonLink" class="field-input" /></div> -->
           </div>
         </section>
 
@@ -318,7 +318,7 @@ function addAgendaDate(index: number) { content.value?.agenda.groups[index]?.dat
           </div>
           <button type="button" class="add-button" @click="addAgendaGroup"><Plus :size="15" /> Ajouter un groupe</button>
           <div><label class="field-label">Texte du bouton</label><input v-model="content.agenda.buttonLabel" class="field-input" /></div>
-          <div><label class="field-label">Destination du bouton</label><input v-model="content.agenda.buttonLink" class="field-input" /></div>
+          <!-- <div><label class="field-label">Destination du bouton</label><input v-model="content.agenda.buttonLink" class="field-input" /></div> -->
         </section>
 
         <!-- CONTACT -->
@@ -328,7 +328,7 @@ function addAgendaDate(index: number) { content.value?.agenda.groups[index]?.dat
           <div><label class="field-label">Titre</label><input v-model="content.contact.title" class="field-input" /></div>
           <div><label class="field-label">Description</label><textarea v-model="content.contact.description" rows="3" class="field-input" /></div>
           <div><label class="field-label">Texte du bouton</label><input v-model="content.contact.buttonLabel" class="field-input" /></div>
-          <div><label class="field-label">Destination du bouton</label><input v-model="content.contact.buttonLink" class="field-input" /></div>
+          <!-- <div><label class="field-label">Destination du bouton</label><input v-model="content.contact.buttonLink" class="field-input" /></div> -->
         </section>
 
         <div v-if="error" class="rounded-lg bg-red-50 p-4 text-red-700">{{ error }}</div>

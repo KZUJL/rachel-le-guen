@@ -22,7 +22,7 @@ onMounted(async () => {
 })
 
 function isEditable(page: Page) {
-    return ['accueil', 'therapie'].includes(page.slug)
+    return ['accueil', 'therapie', 'therapie-groupe'].includes(page.slug)
 }
 </script>
 
