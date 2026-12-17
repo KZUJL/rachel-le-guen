@@ -30,6 +30,8 @@ import AdminTrainingPageEditor from '../views/AdminTrainingPageEditor.vue'
 import AdminTrainingPreviewView from '../views/AdminTrainingPreviewView.vue'
 import AboutPageEditorView from '../views/AboutPageEditorView.vue'
 import AdminAboutPreviewView from '../views/AdminAboutPreviewView.vue'
+import ResourcesPageEditorView from '../views/ResourcesPageEditorView.vue'
+import AdminResourcesPreviewView from '../views/AdminResourcesPreviewView.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -124,6 +126,14 @@ const router = createRouter({
                 {
                     path: 'pages/a-propos',
                     component: AboutPageEditorView,
+                },
+                {
+                    path: 'pages/ressources/apercu',
+                    component: AdminResourcesPreviewView,
+                },
+                {
+                    path: 'pages/ressources',
+                    component: ResourcesPageEditorView,
                 },
             ],
         },

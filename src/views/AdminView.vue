@@ -54,6 +54,7 @@ function isEditable(page: Page) {
         'supervision',
         'formation',
         'a-propos',
+        'ressources',
     ].includes(page.slug)
 }
 </script>

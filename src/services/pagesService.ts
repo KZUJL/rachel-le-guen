@@ -544,6 +544,58 @@ export interface AboutPageContent {
     };
 }
 
+export interface ResourcesPageContent {
+    hero: {
+        eyebrow: string;
+        title: string;
+        titleHighlight: string;
+        description: string;
+    };
+
+    introduction: {
+        eyebrow: string;
+        title: string;
+        description: string;
+    };
+
+    featured: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        note: string;
+        resourceId: number | null;
+    };
+
+    library: {
+        eyebrow: string;
+        title: string;
+        resources: {
+            id: number;
+            title: string;
+            author: string;
+            category: 'Livre' | 'Article' | 'Podcast' | 'Vidéo';
+            description: string;
+            topics: (
+                | 'Systémie'
+                | 'Transgénérationnel'
+                | 'Trauma'
+                | 'Dissociation'
+                | 'Attachement'
+            )[];
+            link: string;
+            image: string;
+        }[];
+    };
+
+    contact: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        buttonLabel: string;
+        buttonLink: string;
+    };
+}
+
 
 interface PagesResponse {
     success: boolean;
