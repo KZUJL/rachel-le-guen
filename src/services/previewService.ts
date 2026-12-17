@@ -9,6 +9,7 @@ import type {
     TrainingPageContent,
     AboutPageContent,
     ResourcesPageContent,
+    ContactPageContent,
 } from './pagesService'
 
 // Aperçu Accueil
@@ -35,6 +36,9 @@ const aboutPreviewContent = ref<AboutPageContent | null>(null)
 
 // Aperçu Ressources
 const resourcesPreviewContent = ref<ResourcesPageContent | null>(null)
+
+// Aperçu Contact
+const contactPreviewContent = ref<ContactPageContent | null>(null)
 
 // -------------------------
 // ACCUEIL
@@ -161,6 +165,7 @@ export function getAboutPreview(): AboutPageContent | null {
 export function clearAboutPreview(): void {
     aboutPreviewContent.value = null
 }
+
 // -------------------------
 // RESSOURCES
 // -------------------------
@@ -177,4 +182,22 @@ export function getResourcesPreview(): ResourcesPageContent | null {
 
 export function clearResourcesPreview(): void {
     resourcesPreviewContent.value = null
+}
+
+// -------------------------
+// CONTACT
+// -------------------------
+
+export function setContactPreview(content: ContactPageContent): void {
+    contactPreviewContent.value = JSON.parse(
+        JSON.stringify(content)
+    ) as ContactPageContent
+}
+
+export function getContactPreview(): ContactPageContent | null {
+    return contactPreviewContent.value
+}
+
+export function clearContactPreview(): void {
+    contactPreviewContent.value = null
 }

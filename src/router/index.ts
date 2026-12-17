@@ -32,6 +32,8 @@ import AboutPageEditorView from '../views/AboutPageEditorView.vue'
 import AdminAboutPreviewView from '../views/AdminAboutPreviewView.vue'
 import ResourcesPageEditorView from '../views/ResourcesPageEditorView.vue'
 import AdminResourcesPreviewView from '../views/AdminResourcesPreviewView.vue'
+import ContactPageEditorView from '../views/ContactPageEditorView.vue'
+import AdminContactPreviewView from '../views/AdminContactPreviewView.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -134,6 +136,14 @@ const router = createRouter({
                 {
                     path: 'pages/ressources',
                     component: ResourcesPageEditorView,
+                },
+                {
+                    path: 'pages/contact/apercu',
+                    component: AdminContactPreviewView,
+                },
+                {
+                    path: 'pages/contact',
+                    component: ContactPageEditorView,
                 },
             ],
         },

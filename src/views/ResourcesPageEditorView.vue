@@ -759,14 +759,14 @@ function moveFeaturedResource(resourceId: number | null) {
             />
           </div>
 
-          <div>
+          <!-- <div>
             <label class="field-label">Lien du bouton</label>
             <input
               v-model="content.contact.buttonLink"
               class="field-input"
               placeholder="/contact"
             />
-          </div>
+          </div> -->
         </section>
 
         <!-- MESSAGES ET ACTIONS -->

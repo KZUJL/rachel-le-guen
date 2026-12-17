@@ -597,6 +597,50 @@ export interface ResourcesPageContent {
 }
 
 
+export interface ContactPageContent {
+    hero: {
+        eyebrow: string;
+        title: string;
+        titleHighlight: string;
+        description: string;
+    };
+
+    information: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        email: string;
+        phone: string;
+        location: string;
+        quote: string;
+    };
+
+    form: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        nameLabel: string;
+        emailLabel: string;
+        subjectLabel: string;
+        subjectPlaceholder: string;
+        subjects: {
+            value: string;
+            label: string;
+        }[];
+        messageLabel: string;
+        messagePlaceholder: string;
+        consentText: string;
+        submitLabel: string;
+        privacyText: string;
+    };
+
+    confirmation: {
+        title: string;
+        description: string;
+        returnLabel: string;
+    };
+}
+
 interface PagesResponse {
     success: boolean;
     pages: Page[];
