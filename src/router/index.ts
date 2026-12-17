@@ -18,6 +18,8 @@ import AdminDashboardView from '../views/AdminDashboardView.vue'
 import AdminLoginView from '../views/AdminLoginView.vue'
 import AdminPageEditorView from '../views/AdminPageEditorView.vue'
 import AdminHomePreviewView from '../views/AdminHomePreviewView.vue'
+import AdminTherapyPreviewView from '../views/AdminTherapyPreviewView.vue'
+import TherapyPageEditorView from '../views/TherapyPageEditorView.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -64,6 +66,14 @@ const router = createRouter({
                 {
                     path: 'pages/accueil',
                     component: AdminPageEditorView,
+                },
+                {
+                    path: 'pages/therapie/apercu',
+                    component: AdminTherapyPreviewView,
+                },
+                {
+                    path: 'pages/therapie',
+                    component: TherapyPageEditorView,
                 },
 
             ],

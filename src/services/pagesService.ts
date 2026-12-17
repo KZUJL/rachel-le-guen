@@ -59,6 +59,105 @@ export interface HomePageContent {
     };
 }
 
+/**
+ * Contenu éditorial de la page Thérapie.
+ * Cette interface décrit les sections actuellement présentes dans TherapyView.vue.
+ */
+export interface TherapyPageContent {
+    hero: {
+        eyebrow: string;
+        title: string;
+        titleHighlight: string;
+        description: string;
+        individualButtonLabel: string;
+        groupButtonLabel: string;
+    };
+    formats: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        individual: {
+            eyebrow: string;
+            title: string;
+            paragraphs: string[];
+            toolsTitle: string;
+            tools: string[];
+            duration: string;
+            buttonLabel: string;
+            buttonLink: string;
+        };
+        group: {
+            eyebrow: string;
+            title: string;
+            description: string;
+            benefitsTitle: string;
+            benefits: string[];
+            schedule: string;
+            buttonLabel: string;
+            buttonLink: string;
+        };
+    };
+    modalities: {
+        eyebrow: string;
+        title: string;
+        items: {
+            title: string;
+            description: string;
+        }[];
+    };
+    firstSession: {
+        eyebrow: string;
+        title: string;
+        paragraphs: string[];
+        note: string;
+    };
+    practical: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        individual: {
+            title: string;
+            description: string;
+            detail: string;
+        };
+        group: {
+            title: string;
+            description: string;
+            detail: string;
+        };
+        inPerson: {
+            title: string;
+            description: string;
+            address: string;
+        };
+        remote: {
+            title: string;
+            description: string;
+        };
+    };
+    agenda: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        emptyTitle: string;
+        emptyDescription: string;
+        groups: {
+            name: string;
+            schedule: string;
+            dates: string[];
+        }[];
+        buttonLabel: string;
+        buttonLink: string;
+    };
+    contact: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        buttonLabel: string;
+        buttonLink: string;
+    };
+}
+
 interface PagesResponse {
     success: boolean;
     pages: Page[];
@@ -86,7 +185,7 @@ export async function getPageVersions(
     return data.versions;
 }
 
-interface PageDetailResponse {
+interface PageDetailResponse<TContent> {
     success: boolean;
     page: {
         id: number;
@@ -97,7 +196,7 @@ interface PageDetailResponse {
         version: {
             id: number;
             version_number: number;
-            content: HomePageContent;
+            content: TContent;
             created_at: string;
             published_at: string | null;
         };
@@ -120,12 +219,14 @@ export async function getPages(): Promise<Page[]> {
     return data.pages;
 }
 
-export async function getPageDraft(slug: string): Promise<HomePageContent> {
+export async function getPageDraft<TContent = HomePageContent>(
+    slug: string
+): Promise<TContent> {
     const response = await fetch(
         `/api/admin/pages/${encodeURIComponent(slug)}`
     );
 
-    const data: PageDetailResponse = await response.json();
+    const data: PageDetailResponse<TContent> = await response.json();
 
     if (!response.ok || !data.success) {
         throw new Error("Impossible de récupérer le brouillon.");
@@ -134,9 +235,9 @@ export async function getPageDraft(slug: string): Promise<HomePageContent> {
     return data.page.version.content;
 }
 
-export async function savePageDraft(
+export async function savePageDraft<TContent = HomePageContent>(
     slug: string,
-    content: HomePageContent
+    content: TContent
 ): Promise<void> {
     const response = await fetch(
         `/api/admin/pages/${encodeURIComponent(slug)}/draft`,
@@ -158,9 +259,9 @@ export async function savePageDraft(
     }
 }
 
-export async function getPublishedPage(
+export async function getPublishedPage<TContent = HomePageContent>(
     slug: string
-): Promise<HomePageContent> {
+): Promise<TContent> {
     const response = await fetch(
         `/api/pages/${encodeURIComponent(slug)}`
     )
@@ -173,7 +274,7 @@ export async function getPublishedPage(
         )
     }
 
-    return data.page.content as HomePageContent
+    return data.page.content as TContent
 }
 
 export async function restorePageVersion(

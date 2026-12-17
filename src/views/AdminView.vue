@@ -22,7 +22,7 @@ onMounted(async () => {
 })
 
 function isEditable(page: Page) {
-    return page.slug === 'accueil'
+    return ['accueil', 'therapie'].includes(page.slug)
 }
 </script>
 
@@ -74,7 +74,7 @@ function isEditable(page: Page) {
                         <!-- PAGE MODIFIABLE -->
                         <RouterLink
                             v-if="isEditable(page)"
-                            to="/admin/pages/accueil"
+                            :to="`/admin/pages/${page.slug}`"
                             class="group flex items-center justify-between gap-4 p-5 transition hover:bg-green-50/60"
                         >
                             <div>
