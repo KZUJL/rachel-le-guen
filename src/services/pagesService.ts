@@ -641,6 +641,28 @@ export interface ContactPageContent {
     };
 }
 
+/**
+ * Structure d'une section de page légale.
+ */
+export interface LegalPageSection {
+    title: string;
+    paragraphs: string[];
+}
+
+/**
+ * Contenu éditorial des pages légales :
+ * mentions légales et politique de confidentialité.
+ */
+export interface LegalPageContent {
+    hero: {
+        eyebrow: string;
+        title: string;
+        description: string;
+    };
+
+    sections: LegalPageSection[];
+}
+
 interface PagesResponse {
     success: boolean;
     pages: Page[];
@@ -670,6 +692,7 @@ export async function getPageVersions(
 
 interface PageDetailResponse<TContent> {
     success: boolean;
+    message?: string;
     page: {
         id: number;
         slug: string;
@@ -712,7 +735,9 @@ export async function getPageDraft<TContent = HomePageContent>(
     const data: PageDetailResponse<TContent> = await response.json();
 
     if (!response.ok || !data.success) {
-        throw new Error("Impossible de récupérer le brouillon.");
+        throw new Error(
+            data.message ?? "Impossible de récupérer le brouillon."
+        );
     }
 
     return data.page.version.content;

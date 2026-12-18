@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
@@ -20,6 +19,8 @@ const pageOrder = [
     'a-propos',
     'ressources',
     'contact',
+    'mentions-legales',
+    'confidentialite',
 ]
 
 onMounted(async () => {
@@ -56,6 +57,8 @@ function isEditable(page: Page) {
         'a-propos',
         'ressources',
         'contact',
+        'mentions-legales',
+        'confidentialite',
     ].includes(page.slug)
 }
 </script>

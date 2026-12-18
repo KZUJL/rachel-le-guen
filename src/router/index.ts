@@ -34,6 +34,12 @@ import ResourcesPageEditorView from '../views/ResourcesPageEditorView.vue'
 import AdminResourcesPreviewView from '../views/AdminResourcesPreviewView.vue'
 import ContactPageEditorView from '../views/ContactPageEditorView.vue'
 import AdminContactPreviewView from '../views/AdminContactPreviewView.vue'
+import MentionsLegalesView from '../views/MentionsLegalesView.vue'
+import ConfidentialiteView from '../views/ConfidentialiteView.vue'
+import MentionsLegalesEditorView from '../views/MentionsLegalesEditorView.vue'
+import AdminMentionsLegalesPreviewView from '../views/AdminMentionsLegalesPreviewView.vue'
+import ConfidentialiteEditorView from '../views/ConfidentialiteEditorView.vue'
+import AdminConfidentialitePreviewView from '../views/AdminConfidentialitePreviewView.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -52,6 +58,8 @@ const router = createRouter({
                 { path: 'contact', component: ContactView },
                 { path: 'ressources', component: Resources },
                 { path: 'therapie-groupe', component: TherapieGroupeView },
+                { path: 'mentions-legales', component: MentionsLegalesView },
+                { path: 'confidentialite', component: ConfidentialiteView },
             ],
         },
 
@@ -144,6 +152,22 @@ const router = createRouter({
                 {
                     path: 'pages/contact',
                     component: ContactPageEditorView,
+                },
+                {
+                    path: 'pages/mentions-legales/apercu',
+                    component: AdminMentionsLegalesPreviewView,
+                },
+                {
+                    path: 'pages/mentions-legales',
+                    component: MentionsLegalesEditorView,
+                },
+                {
+                    path: 'pages/confidentialite/apercu',
+                    component: AdminConfidentialitePreviewView,
+                },
+                {
+                    path: 'pages/confidentialite',
+                    component: ConfidentialiteEditorView,
                 },
             ],
         },

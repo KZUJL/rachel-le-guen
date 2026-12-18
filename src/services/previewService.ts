@@ -10,6 +10,7 @@ import type {
     AboutPageContent,
     ResourcesPageContent,
     ContactPageContent,
+    LegalPageContent,
 } from './pagesService'
 
 // Aperçu Accueil
@@ -39,6 +40,7 @@ const resourcesPreviewContent = ref<ResourcesPageContent | null>(null)
 
 // Aperçu Contact
 const contactPreviewContent = ref<ContactPageContent | null>(null)
+
 
 // -------------------------
 // ACCUEIL
@@ -200,4 +202,30 @@ export function getContactPreview(): ContactPageContent | null {
 
 export function clearContactPreview(): void {
     contactPreviewContent.value = null
+}
+
+
+// -------------------------
+// PAGES LÉGALES
+// -------------------------
+
+const legalPreviewContents = ref<Record<string, LegalPageContent>>({})
+
+export function setLegalPreview(
+    slug: string,
+    content: LegalPageContent
+): void {
+    legalPreviewContents.value[slug] = JSON.parse(
+        JSON.stringify(content)
+    ) as LegalPageContent
+}
+
+export function getLegalPreview(
+    slug: string
+): LegalPageContent | null {
+    return legalPreviewContents.value[slug] ?? null
+}
+
+export function clearLegalPreview(slug: string): void {
+    delete legalPreviewContents.value[slug]
 }
