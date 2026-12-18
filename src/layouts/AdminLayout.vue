@@ -4,7 +4,6 @@ import {
   Sprout,
   LayoutDashboard,
   Files,
-  CalendarDays,
   Settings,
   ExternalLink,
   Menu,
@@ -35,11 +34,10 @@ const navigation = [
     items: [
       { name: 'Tableau de bord', path: '/admin', icon: LayoutDashboard },
       { name: 'Pages du site', path: '/admin/pages', icon: Files },
-      { name: 'Événements & formations', path: '/admin/evenements', icon: CalendarDays },
     ],
   },
   {
-    label: 'Configuration',
+    label: 'Mon espace',
     items: [
       { name: 'Paramètres', path: '/admin/parametres', icon: Settings },
     ],
@@ -113,28 +111,27 @@ const navigation = [
         </nav>
 
         <!-- Footer sidebar -->
-        <!-- Footer sidebar -->
         <div class="border-t border-[#E8E5DE] p-5 space-y-1">
-        <a
+          <a
             href="/"
             target="_blank"
+            rel="noopener noreferrer"
             class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-stone-500 transition-colors hover:bg-[#F8F7F4] hover:text-[#315B43]"
-        >
+          >
             <ExternalLink class="h-5 w-5" />
             Voir le site
-        </a>
+          </a>
 
-        <button
+          <button
             type="button"
             @click="handleLogout"
             class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-stone-500 transition-colors hover:bg-red-50 hover:text-red-600"
-        >
+          >
             <LogOut class="h-5 w-5" />
             Déconnexion
-        </button>
+          </button>
         </div>
       </aside>
-
 
       <!-- Mobile overlay -->
       <div

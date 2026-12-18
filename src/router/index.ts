@@ -40,6 +40,7 @@ import MentionsLegalesEditorView from '../views/MentionsLegalesEditorView.vue'
 import AdminMentionsLegalesPreviewView from '../views/AdminMentionsLegalesPreviewView.vue'
 import ConfidentialiteEditorView from '../views/ConfidentialiteEditorView.vue'
 import AdminConfidentialitePreviewView from '../views/AdminConfidentialitePreviewView.vue'
+import ParametresView from '../views/ParametresView.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -168,6 +169,10 @@ const router = createRouter({
                 {
                     path: 'pages/confidentialite',
                     component: ConfidentialiteEditorView,
+                },
+                {
+                    path: 'parametres',
+                    component: ParametresView,
                 },
             ],
         },
